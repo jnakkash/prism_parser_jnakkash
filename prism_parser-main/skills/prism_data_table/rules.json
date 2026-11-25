@@ -1,0 +1,113 @@
+{
+  "molecule_from_label_files": [
+    "CPI"
+  ],
+  "donor_tokens": [
+    "3303",
+    "2518",
+    "2597"
+  ],
+  "donor_prefixes": [
+    "Human",
+    "Cyno",
+    "Donor",
+    "D"
+  ],
+  "operators": [
+    "JC",
+    "ET",
+    "KHD",
+    "JMK"
+  ],
+  "file_overrides": [
+    {
+      "filename_contains": "Jurkat",
+      "field": "derived_assay_system",
+      "value": "Jurkat-CHO cells"
+    },
+    {
+      "filename_contains": "CHO APC",
+      "field": "derived_assay_system",
+      "value": "CHO APC"
+    },
+    {
+      "filename_contains": "hTC act",
+      "field": "derived_project_or_assay",
+      "value": "human T cell activation"
+    },
+    {
+      "filename_contains": "hTC act",
+      "field": "derived_condition",
+      "value": "CD3/CD28 stimulation"
+    },
+    {
+      "filename_contains": "CPI",
+      "field": "derived_project_or_assay",
+      "value": "CPI"
+    }
+  ],
+  "cell_types": [
+    "CD4",
+    "CD8",
+    "Jurkat",
+    "CHO",
+    "PBMC",
+    "T cells",
+    "Tregs",
+    "NK",
+    "B cell"
+  ],
+  "readouts": [
+    "Ki67",
+    "Div 1+",
+    "Div 2+",
+    "Div 3+",
+    "CD25",
+    "PD1",
+    "PD-1",
+    "gMFI",
+    "MFI",
+    "Prolif",
+    "IL-2",
+    "IFNg",
+    "Luc",
+    "RLU",
+    "% positive"
+  ],
+  "conditions": [
+    "Primary",
+    "No wash",
+    "CD3/CD28",
+    "CD3/B7",
+    "CD3",
+    "B7"
+  ],
+  "formats": [
+    "monovalent",
+    "bivalent",
+    "IgG",
+    "Fab",
+    "scFv",
+    "Fc",
+    "1+1",
+    "2+1",
+    "2+2"
+  ],
+  "dose_units": [
+    "nM",
+    "uM",
+    "µM",
+    "pM",
+    "mM",
+    "ng",
+    "ug",
+    "µg",
+    "mg",
+    "ml",
+    "mL",
+    "%",
+    "x",
+    "fold",
+    "U"
+  ]
+}

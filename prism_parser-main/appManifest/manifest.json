@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.3.0",
+  "id": "c357e3c1-0430-4d7a-83ee-e96f917ec2bf",
+  "developer": {
+    "name": "Prism Parser",
+    "websiteUrl": "https://azweb53i66j2neilcy.azurewebsites.net",
+    "privacyUrl": "https://azweb53i66j2neilcy.azurewebsites.net/privacy",
+    "termsOfUseUrl": "https://azweb53i66j2neilcy.azurewebsites.net/terms"
+  },
+  "name": {
+    "short": "Prism Parser",
+    "full": "Prism File Parser Agent"
+  },
+  "description": {
+    "short": "Parse and analyse GraphPad Prism files",
+    "full": "A Microsoft 365 agent that extracts tables, analyses, and metadata from GraphPad Prism (.prism) files. Upload a file and ask questions in plain English, or use slash commands: parse files, list/show tables, view analyses and curve-fit summaries, export to CSV/JSON, generate scatter plots and fitted-curve charts, merge multiple files, and inspect raw datasets. Supports 20+ commands \u2014 type /help to see them all."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#4F6BED",
+  "bots": [
+    {
+      "botId": "c357e3c1-0430-4d7a-83ee-e96f917ec2bf",
+      "scopes": [
+        "personal",
+        "team",
+        "groupChat"
+      ],
+      "supportsFiles": true,
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": ["personal"],
+          "commands": [
+            { "title": "/help", "description": "Show available commands and natural-language examples" },
+            { "title": "/list", "description": "Show available .prism files in the server directory" },
+            { "title": "/analyze", "description": "Full analysis: metadata, tables, analyses, and CSV/JSON export" },
+            { "title": "/merge", "description": "Combine Prism files into one CSV (usage: /merge file1.prism, file2.prism)" },
+            { "title": "/plot", "description": "Scatter plot of raw data (usage: /plot file or /plot file | table)" },
+            { "title": "/inventory", "description": "Preview table, dataset and fit counts for selected Prism files" },
+            { "title": "/curve", "description": "Query a saved fit by concentration, response or ECx" },
+            { "title": "/review", "description": "Preview groups, fit warnings and output choices" },
+            { "title": "/confirm-analysis", "description": "Confirm the complete group or exclusion proposal you reviewed" },
+            { "title": "/analysis-output", "description": "Render an output from a current Prism review" }
+          ]
+        },
+        {
+          "scopes": ["team", "groupChat"],
+          "commands": [
+            { "title": "/help", "description": "Show available commands and natural-language examples" },
+            { "title": "/list", "description": "Show available .prism files in the server directory" },
+            { "title": "/analyze", "description": "Full analysis: metadata, tables, analyses, and CSV/JSON export" },
+            { "title": "/tables", "description": "List all data tables in a Prism file" },
+            { "title": "/merge", "description": "Combine Prism files into one CSV (usage: /merge file1.prism, file2.prism)" },
+            { "title": "/analyses", "description": "List all analyses with parameters and result tables" },
+            { "title": "/merge-tables", "description": "Combine selected tables (usage: /merge-tables file1 | table1 | file2 | table2)" },
+            { "title": "/summary", "description": "Show curve-fit or regression summary (usage: /summary file | name)" },
+            { "title": "/plot", "description": "Scatter plot of raw data (usage: /plot file or /plot file | table)" },
+            { "title": "/export", "description": "Export all tables to CSV and summary JSON" }
+          ]
+        }
+      ]
+    }
+  ],
+  "permissions": [
+    "identity",
+    "messageTeamMembers"
+  ],
+  "validDomains": [
+    "azweb53i66j2neilcy.azurewebsites.net"
+  ]
+}

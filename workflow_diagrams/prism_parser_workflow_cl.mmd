@@ -1,0 +1,129 @@
+%%{init: {'theme':'base','themeVariables':{
+  'primaryColor':'#1e3a8a','primaryTextColor':'#ffffff','primaryBorderColor':'#1e40af',
+  'lineColor':'#475569','secondaryColor':'#bae6fd','tertiaryColor':'#f0f9ff',
+  'edgeLabelBackground':'#ffffff','fontFamily':'Inter, system-ui, sans-serif',
+  'fontSize':'14px'
+},'themeCSS':'.edgeLabel{color:#1f2937 !important;font-weight:600;}.edgeLabel rect{fill:#ffffff !important;}.edgeLabel span,.edgeLabel p{color:#1f2937 !important;background-color:#ffffff !important;padding:2px 4px;}.cluster-label .nodeLabel{color:#1f2937 !important;font-weight:700;}'}}%%
+flowchart TD
+    %% ============================================================
+    %%  ENTRY
+    %% ============================================================
+    START(["👤 User sends message<br/>or uploads .pzf file<br/>in Microsoft Teams"]):::userNode
+
+    START --> ADAPTER
+
+    %% ============================================================
+    %%  BOT GATEWAY — app.py
+    %% ============================================================
+    subgraph GW ["🤖 Bot Gateway &nbsp;—&nbsp; app.py"]
+        direction TB
+        ADAPTER["CloudAdapter receives<br/>POST /api/messages"]:::botNode
+        ADAPTER --> VALIDATE{"Valid .pzf<br/>and under 50 MB?"}:::decisionNode
+        VALIDATE -->|No| REJECT["Notify user:<br/>file rejected"]:::errorNode
+        VALIDATE -->|Yes| ROUTE{"Slash command<br/>or natural language?"}:::decisionNode
+    end
+
+    %% ============================================================
+    %%  AI ROUTING — ai_agent.py
+    %% ============================================================
+    subgraph AI ["🧠 AI Routing Layer &nbsp;—&nbsp; ai_agent.py"]
+        direction TB
+        LLM["Azure OpenAI gpt-4o<br/>+ 20 tool schemas"]:::aiNode
+        LLM --> FINISH{"finish_reason ?"}:::decisionNode
+        FINISH -->|stop| TEXT_REPLY["Conversational<br/>text reply"]:::aiNode
+        LOOP_NOTE>"⟳ process_message( ) loops<br/>LLM ↔ tool execution<br/>up to 6 rounds"]:::noteNode
+    end
+
+    %% ROUTE feeds into AI or skips it
+    ROUTE -->|Slash command| DISPATCH
+    ROUTE -->|Natural language| LLM
+    FINISH -->|tool_calls| DISPATCH
+
+    %% ============================================================
+    %%  TOOL DISPATCH (shared by slash + AI paths)
+    %% ============================================================
+    DISPATCH["TOOL_REGISTRY dispatch<br/>tool name → tool_*( ) callable<br/>📄 app.py"]:::botNode
+    DISPATCH --> CAT{"Tool category ?"}:::decisionNode
+
+    %% ============================================================
+    %%  CORE PRISM EXTRACTION LIBRARY — prism_extractor/
+    %% ============================================================
+    subgraph CORE ["📦 Core Prism Extraction Library &nbsp;—&nbsp; prism_extractor/"]
+        direction TB
+
+        PARSER[["parser.py<br/>PrismParser.parse( )"]]:::coreNode
+
+        PARSER --> DATA_X[["extractors/data.py<br/>DataExtractor.extract( )<br/>tables • datasets"]]:::coreNode
+        PARSER --> ANAL_X[["extractors/analysis.py<br/>AnalysisExtractor<br/>parameters • results"]]:::coreNode
+
+        DATA_X --> DOC
+        ANAL_X --> DOC
+
+        DOC[("models/containers.py<br/><b>PrismDoc</b><br/>tables • analyses<br/>metadata • raw_datasets")]:::dataNode
+
+        DOC --> PLOTTER[["plotting/plotter.py<br/>PrismPlotter( backend )"]]:::coreNode
+        PLOTTER --> SNS[["plotting/_sns.py<br/>Matplotlib + Seaborn"]]:::coreNode
+    end
+
+    %% Tool-category routing INTO the library
+    CAT -->|"Data / Metadata / Analysis<br/>parse_file • list_tables • show_results"| PARSER
+    CAT -->|"Plotting<br/>plot_raw • plot_fitted • plot_summary"| PARSER
+    CAT -->|"Export<br/>export_data • export_analyses • merge_files"| PARSER
+    CAT -->|"Source introspection<br/>show_source_code"| SRC
+
+    SRC["tool_show_source_code( )<br/>via _CODE_MAP in app.py"]:::botNode
+
+    %% ============================================================
+    %%  OUTPUTS
+    %% ============================================================
+    subgraph OUT ["📤 Outputs"]
+        direction TB
+        MD[/"Markdown response<br/>tables • stats • summaries"/]:::outputNode
+        CSV[/"CSV + summary.json<br/>analysis_output/"/]:::outputNode
+        PLOTS[/"PNG charts<br/>analysis_output/plots/"/]:::outputNode
+    end
+
+    DOC --> MD
+    DOC --> CSV
+    SNS --> PLOTS
+    SRC --> MD
+
+    %% Tool result aggregation
+    MD --> RESULT["Tool result returned<br/>📄 app.py → tool_*( )"]:::botNode
+    CSV --> RESULT
+    PLOTS --> RESULT
+
+    %% ============================================================
+    %%  RESPONSE DELIVERY — app.py
+    %% ============================================================
+    subgraph DEL ["📨 Response Delivery &nbsp;—&nbsp; app.py"]
+        direction TB
+        DELIVER["context.send_activity( )<br/>send markdown reply"]:::botNode
+        ADAPTIVE["Adaptive Card<br/>with plot image URL"]:::botNode
+        CONSENT["File consent card<br/>upload to OneDrive"]:::botNode
+    end
+
+    TEXT_REPLY --> DELIVER
+    RESULT --> DELIVER
+    DELIVER -.->|"if pending plots"| ADAPTIVE
+    DELIVER -.->|"if pending exports"| CONSENT
+
+    DELIVER --> END_NODE
+    ADAPTIVE --> END_NODE
+    CONSENT --> END_NODE
+    REJECT --> END_NODE
+
+    END_NODE(["✅ Done"]):::userNode
+
+    %% ============================================================
+    %%  STYLES — color-coded by responsibility
+    %% ============================================================
+    classDef userNode     fill:#0ea5e9,stroke:#0369a1,color:#ffffff,font-weight:bold
+    classDef botNode      fill:#3b82f6,stroke:#1e40af,color:#ffffff
+    classDef aiNode       fill:#10b981,stroke:#047857,color:#ffffff
+    classDef coreNode     fill:#8b5cf6,stroke:#5b21b6,color:#ffffff
+    classDef dataNode     fill:#a855f7,stroke:#6b21a8,color:#ffffff
+    classDef outputNode   fill:#f97316,stroke:#9a3412,color:#ffffff
+    classDef decisionNode fill:#fbbf24,stroke:#b45309,color:#1f2937,font-weight:bold
+    classDef errorNode    fill:#ef4444,stroke:#7f1d1d,color:#ffffff
+    classDef noteNode     fill:#fef3c7,stroke:#d97706,color:#78350f,font-style:italic

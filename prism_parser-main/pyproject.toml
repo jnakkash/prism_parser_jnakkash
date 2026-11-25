@@ -1,0 +1,182 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prism-parser"
+version = "4.0.0"
+description = "A Python package for extracting and parsing data from GraphPad Prism files"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Dualitas Therapeutics"}
+]
+maintainers = [
+    {name = "Dualitas Therapeutics"}
+]
+keywords = [
+    "prism",
+    "graphpad",
+    "data-extraction",
+    "scientific-data", 
+    "data-analysis",
+    "biostatistics"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Software Development :: Libraries :: Python Modules"
+]
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5.0",
+    "pydantic>=2.0.0",
+    "tabulate>=0.9.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+    "pre-commit>=3.0.0"
+]
+docs = [
+    "sphinx>=6.0.0",
+    "sphinx-rtd-theme>=1.3.0",
+    "myst-parser>=2.0.0"
+]
+test = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-mock>=3.10.0"
+]
+plot = [
+    "matplotlib>=3.7.0",
+    "seaborn>=0.13.0",
+    "jinja2>=3.1.0"
+]
+bot = [
+    "microsoft-agents-hosting-aiohttp>=0.8.0",
+    "microsoft-agents-authentication-msal>=0.8.0",
+    "aiohttp>=3.9.0",
+    "openai>=1.30.0",
+    "cryptography>=42.0.0",
+    "python-dotenv>=1.0.0",
+    "opentelemetry-instrumentation-openai-v2==2.1b0",
+    "opentelemetry-sdk==1.34.1",
+    "opentelemetry-exporter-otlp-proto-http==1.34.1"
+]
+
+[project.scripts]
+prism = "prism_extractor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/dualitastx/prism_parser"
+Documentation = "https://github.com/dualitastx/prism_parser#readme"
+Repository = "https://github.com/dualitastx/prism_parser.git"
+"Bug Tracker" = "https://github.com/dualitastx/prism_parser/issues"
+Changelog = "https://github.com/dualitastx/prism_parser/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+include = ["prism_extractor*"]
+exclude = ["testing*", "docs*", "analysis_output*"]
+
+[tool.setuptools.package-data]
+prism_extractor = ["py.typed"]
+
+[tool.black]
+line-length = 88
+target-version = ['py310']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 88
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+ensure_newline_before_comments = true
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --strict-markers --strict-config"
+testpaths = [
+    "testing",
+]
+filterwarnings = [
+    "error",
+    "ignore::UserWarning",
+    "ignore::DeprecationWarning",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+
+[tool.coverage.run]
+source = ["prism_extractor"]
+omit = [
+    "*/tests/*",
+    "*/testing/*",
+    "*/__pycache__/*",
+    "*/venv/*",
+    "*/env/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]

@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Prism Parser Agent",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/prism_parser-main/app.py",
+      "cwd": "${workspaceFolder}/prism_parser-main",
+      "python": "${workspaceFolder}/prism_parser-main/venv/Scripts/python.exe",
+      "console": "integratedTerminal",
+      "env": {
+        "PORT": "3978"
+      }
+    }
+  ]
+}

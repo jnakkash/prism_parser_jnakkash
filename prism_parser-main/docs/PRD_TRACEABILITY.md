@@ -1,0 +1,99 @@
+# PRD traceability: requirements to code and tests
+
+Source: [PRD_Prism_Parser_No_Plotly.md](PRD_Prism_Parser_No_Plotly.md) (2026-11-22), sections 6 (FR-001 to FR-039) and 10 (AT-01 to AT-12).
+Checked against branch `feat/teams-figure-design-system-p0` on 2026-11-24. An earlier PRD audit from release 0.2 (not part of this branch) was the starting point; every row was re-read against the current code and tests.
+
+Rules:
+
+- **Met**: the behaviour exists and the tests named beside it assert every clause of the acceptance criterion as the PRD words it. Every named test exists in `testing/`.
+- **Partly**: some of the criterion is asserted; what is not proven is listed under Open.
+- **Not met**: the behaviour does not exist.
+- **Out of scope for the bot**: the PRD marks the requirement as future work.
+- Tests marked (real files) live in `testing/test_real_file_audit.py` and run only when `PRISM_FILES_DIR` points at a folder of `.prism` files; they are skipped in CI.
+
+Counts: FR rows: 22 Met, 15 Partly, 1 Not met, 1 Out of scope for the bot. AT rows: 10 Met, 2 Partly.
+
+## Open
+
+| ID | Status | What is missing |
+|---|---|---|
+| FR-001 | Partly | `document.json` is opened with the platform default encoding; a non-UTF-8 file can raise an untyped `UnicodeDecodeError`, which the CLI reports as `invalid_argument` instead of `malformed_document` (from the earlier audit, not re-tested). |
+| FR-003 | Partly | Long-format rows carry no `analysis_id`; when the replicate layout is inferred, `col_uid` comes from the title-to-UID map, so it shares the FR-009 limit. |
+| FR-007 | Partly | When a sheet has neither an X nor a row-title dataset, `extractors/data.py` falls back to a generated `Row` index with no intake record, so that fallback is not flagged. |
+| FR-009 | Partly | `extractors/data.py` builds `column_map` as `{title: uid}`, so two datasets with one title on one sheet keep one UID entry; long rows have no `dataset_uid`. |
+| FR-010 | Partly | No long-to-wide reconstruction and no round-trip test. |
+| FR-011 | Not met | No dtype or conversion report; nonnumeric cells are not listed. |
+| FR-016 | Partly | The bot's ECx table separates saved from calculated values, but the library `curve_lookup` rows have no `derived` flag, method or uncertainty note. |
+| FR-018 | Partly | Exclusion reasons exist, but there is no separate set of statistical flags (fit status, equation compatibility, completeness) apart from user filters. |
+| FR-024 | Partly | Alias versus immutable ID is a convention of the bot's data table; the library has no alias field. |
+| FR-025 | Partly | Axis titles can be set, but there is no unit option for raw plots. |
+| FR-027 | Partly | Tests check the jitter median line and the summary table values, but no test compares the error bars or uncertainty drawn in a figure with the SE and CI columns of the exported summary. |
+| FR-030 | Partly | Size and DPI come from two fixed profiles (`teams`, `publication`); there are no free size or DPI options. |
+| FR-031 | Partly | The result-sheet preview still shortens cells by default (`result_cell_chars`); full values stay in `AnalysisModel.result_tables`. No policy decision recorded. |
+| FR-034 | Partly | `export-long`, `export-analyses` and `merge --export-long` / `--export-analyses` replace an existing file without `--overwrite`. |
+| FR-038 | Partly | No exact column-set contract tests for the long, summary and lookup frames; no semantic-versioning or breaking-change document. |
+| FR-039 | Partly | No format compatibility matrix document. |
+| FR-019 | Out of scope for the bot | P2 future: one result model (nonlinear regression) is registered. |
+| AT-08 | Partly | Plot-data baselines compare drawn values and axis scales with frozen baselines; no test compares legends and markers of the saved raw, fitted and summary figures with their underlying tables. |
+| AT-11 | Partly | No automated clean-virtual-environment install check; only dependency declaration and the PRD example are tested. |
+
+## Functional requirements
+
+| ID | Status | Code | Tests |
+|---|---|---|---|
+| FR-001 | Partly | `extractors/base.py` `validate_prism_archive`, `PrismExtractor.extract`; `errors.py` | `test_errors.py::test_non_zip_raises_invalid_archive`, `test_missing_document_json`, `test_malformed_document_json`, `test_errors_are_value_errors`; `test_cli.py::test_bad_input_exit_codes` |
+| FR-002 | Met | `extractors/base.py` `validate_prism_archive`, `safe_component` | `test_archive_safety.py::test_hostile_archive_rejected`, `test_member_count_cap`, `test_temp_dir_removed_after_success_and_failure`; `test_hardening.py::test_unsafe_zip_member_is_rejected`, `test_archive_expanded_size_budget`; `test_cli.py::test_traversal_archive_exits_nonzero_and_writes_nothing` |
+| FR-003 | Partly | `models/parsers.py` `DocumentMeta`; `models/containers.py` `TableModel.to_long_format`, `PrismDoc.concat` | `test_cli.py::test_long_export_has_provenance_columns`; `test_intake_report.py::test_concat_tags_report_source_with_label` |
+| FR-004 | Met | `models/report.py` `IntakeRecord`; `PrismDoc.report`; `cli.py` `_parse`; `export.py` `write_manifest` | `test_intake_report.py::test_skipped_sheets_are_reported_not_silent`, `test_sheet_folder_missing_entirely`, `test_strict_raises_on_error_records`, `test_inferred_layout_is_warned`, `test_unsupported_analysis_is_info`, `test_clean_file_has_no_error_records`; `test_cli.py::test_manifest_on_merge_and_plot_and_warnings` |
+| FR-005 | Met | `models/containers.py` `PrismDoc.concat`; `export.py` `default_labels` | `test_export.py::test_concat_collision_raises`; `test_cli.py::test_merge_default_labels_keep_both_files`, `test_merge_keeps_same_titled_tables_and_fits_of_two_files`; `test_merge.py::test_file_merge_keeps_colliding_normalized_labels` |
+| FR-006 | Met | `extractors/data.py` `read_data_sheet` | `test_extraction_fidelity.py::test_xy_replicates_cell_by_cell`, `test_grouped_table_keeps_row_titles_and_values`, `test_one_way_table_default_index` (values, row labels and column headers of each shape); `test_real_file_audit.py::test_parsed_tables_hold_every_numeric_cell_of_the_archive` (real files) |
+| FR-007 | Partly | `extractors/data.py` `read_data_sheet`; `TableModel.to_long_format` | `test_long_format.py::test_combined_axes_x_is_measured_x`, `test_blank_or_text_x_does_not_raise`; `test_cli.py::test_wide_export_oneway_and_row_titles_headers` |
+| FR-008 | Met | `extractors/data.py` replicate assignment, `layout_inferred` record | `test_extraction_fidelity.py::test_xy_replicates_cell_by_cell` (2 and 1 replicates); `test_long_format.py::test_layout_inferred_flag`, `test_blank_cells_follow_keep_missing`; `test_intake_report.py::test_inferred_layout_is_warned` |
+| FR-009 | Partly | `extractors/data.py` `_process_data_sheet`, `column_map`; `export.py` `safe_filename` | `test_cli.py::test_colliding_titles_get_unique_files`; `test_library_tables.py::test_saved_fits_keep_distinct_uids_with_the_same_title`, `test_result_view_metadata_is_scoped_and_collisions_preserve_each_view` |
+| FR-010 | Partly | `models/containers.py` `to_long_format` (four table classes); `docs/DATA_CONTRACT.md` | `test_long_format.py::test_all_table_classes_accept_keep_missing`, `test_plain_xy_columns` |
+| FR-011 | Not met | none | none |
+| FR-012 | Met | `extractors/analysis.py` `_process_analysis`; `models/results.py` `parse_results` | `test_extraction_fidelity.py::test_unsupported_analysis_coexists_with_supported`; `test_intake_report.py::test_unsupported_analysis_is_info`; `test_library_tables.py::test_inventory_partial_success_and_unique_datasets` |
+| FR-013 | Met | `models/results.py` `NonlinearRegressionResults` | `test_extraction_fidelity.py::test_saved_regression_values_match_results_json` (Bottom, Top, HillSlope, IC50 estimates, SE and 95% CI of each; R², adjusted R², RMSE, AICc, df); `test_saved_curves.py::test_lookup_accepts_saved_symbolic_stimulation_equations` (EC50 and logEC50 read from `results.json`); `test_real_file_audit.py::test_fit_table_has_one_row_per_saved_fit` (real files). Synthetic `results.json` only. |
+| FR-014 | Met | `curves.py` `_equation`, `_hill`; `plotting/_review.py` fitted path | `test_fitted_path.py::test_unsupported_equation_draws_no_curve`, `test_unlinked_fit_draws_nothing_and_says_why`, `test_nonfinite_or_out_of_range_fit_draws_no_curve_and_says_why`, `test_cli_plot_fitted_unsupported_model_returns_4`; `test_saved_curves.py::test_scientific_predictions_require_supported_equation_and_parameters`, `test_nonfinite_or_out_of_range_parameters_are_refused` |
+| FR-015 | Met | `curves.py` `predict_from_x`, `predict_from_y`, `predict_from_ecx`, `curve_lookup` | `test_saved_curves.py::test_saved_hill_midpoint_and_round_trip`, `test_saved_hill_rejects_invalid_targets`, `test_saved_curve_samples_match_scalar_predictions` |
+| FR-016 | Partly | `curves.py` `curve_lookup`; `skills/prism_data_table/data_table.py` `ecx_table` | `test_ecx_table.py::test_saved_ecf_sits_beside_the_calculated_value`, `test_preview_puts_saved_rows_first_and_labels_both_values`, `test_every_fit_is_kept_with_a_reason_when_it_has_no_value` |
+| FR-017 | Met | `plotting/quality.py` `FitFilter` | `test_group_review.py::test_fit_review_includes_roundoff_at_threshold` (equality passes), `test_fit_review_retains_exclusions_and_reports_reasons` (missing SE and CI exclude with a reason), `test_relative_ci_width_uses_decimal_endpoints`; `test_library_plots.py::test_approved_fit_exclusion_keeps_raw_values_and_numeric_table` (source data kept) |
+| FR-018 | Partly | `plotting/_review.py` exclusion reasons | `test_group_review.py::test_fit_review_retains_exclusions_and_reports_reasons` |
+| FR-019 | Out of scope for the bot | `models/results.py` result-model registry | none |
+| FR-020 | Met | `plotting/grouping.py` `GroupResolver` | `test_group_review.py::test_group_resolver_rejects_missing_duplicate_and_unreviewed_keys` |
+| FR-021 | Met | `plotting/plotter.py` `color_by`, `shape_by`, `panel_by`, `figure_by` | `test_library_plots.py::test_grouped_plots_preserve_time_axis_and_figure_count`, `test_figure_by_puts_each_group_in_its_own_figure_with_its_own_points` |
+| FR-022 | Met | `tables.py` `summarize_files`, `summary_by_molecule` | `test_library_plots.py::test_molecule_pivot_requires_unique_groups_and_preserves_numeric_values`; `test_library_tables.py::test_table_and_file_summaries_preserve_names_and_unique_ids` |
+| FR-023 | Met | `plotting/aggregation.py` `summarize_aggregated_fits` | `test_library_plots.py::test_aggregate_members_equal_weight_and_missing_counts`, `test_member_curve_mean_and_range_and_the_range_legend_wording`, `test_aggregate_budget_counts_rows_across_groups`; `test_plot_theme_library.py::test_l8_aggregate_titles_and_range_wording` |
+| FR-024 | Partly | `skills/prism_data_table/data_table.py` derived and user columns | `test_fit_parameters.py::test_bispecific_labels_split_into_arm_columns_and_donors_are_normalized` |
+| FR-025 | Partly | `plotting/plotter.py` `plot_raw`; `plotting/theme.py` presentation | `test_plot_theme_library.py::test_l1_raw_has_a_title_and_unchanged_points`, `test_axis_title_overrides_apply_on_every_chart`; `test_plot_theme_skills.py::test_y_axis_names_the_readout` |
+| FR-026 | Met | `plotting/plotter.py` `plot_fitted`; `plotting/_review.py` | `test_fitted_path.py::test_supported_default_call_draws_one_curve_and_points`, `test_log_axis_with_zero_concentration_does_not_raise`; `test_library_plots.py::test_fitted_plots_use_exact_origins_and_saved_concentration_coordinates`, `test_unsupported_equation_preserves_linked_raw_without_inventing_x_semantics`; `test_library_tables.py::test_fitted_plot_matches_same_title_fits_by_raw_dataset_id` |
+| FR-027 | Partly | `plotting/plotter.py` `plot_analysis_summary` | `test_library_plots.py::test_parameter_jitter_median_and_high_se`, `test_default_jitter_keeps_repeated_dataset_names_in_distinct_categories`; `test_plot_theme_library.py::test_l7_review_parameters_label_the_interval`, `test_numeric_summary_modes_stay_numeric` |
+| FR-028 | Met | `plotting/plotter.py` grouping options, `max_figures`; `plotting/theme.py` presentation | `test_library_plots.py::test_grouped_plots_preserve_time_axis_and_figure_count`, `test_figure_by_puts_each_group_in_its_own_figure_with_its_own_points`; `test_public_api.py::test_max_figures_is_a_parameter`; `test_plot_theme_skills.py::test_one_per_puts_each_panel_in_its_own_figure`; `test_plot_theme_library.py::test_user_title_subtitle_caption_override_and_legend_below`, `test_axis_title_overrides_apply_on_every_chart`, `test_axis_limits_come_only_from_an_explicit_override` |
+| FR-029 | Met | `plotting/plotter.py` `plot_aggregated`; `plotting/_sns.py` "member fit range" label | `test_library_plots.py::test_member_curve_mean_and_range_and_the_range_legend_wording`, `test_aggregate_range_is_separate_from_mean`; `test_plot_theme_library.py::test_l8_aggregate_titles_and_range_wording` |
+| FR-030 | Partly | `plotting/export.py` `export_figure_set`; `cli.py` `_save_figure` | `test_plot_theme_library.py::test_cli_plot_accepts_presentation_options_and_exports_every_format`, `test_cli_svg_output_name_keeps_working`; `test_plot_data_regression.py::test_plot_data_unchanged`, `test_snapshot_is_deterministic`; `test_figure_exports.py::test_every_figure_tool_writes_full_set` |
+| FR-031 | Partly | `plotting/plotter.py` `plot_analysis_tables` | `test_library_plots.py::test_plot_analysis_tables_renders_saved_values`; `test_public_api.py::test_result_cell_chars_controls_truncation` |
+| FR-032 | Met | `cli.py` `build_parser`, `main` | `test_cli.py::test_every_command_has_help`, `test_every_command_refuses_bad_and_missing_input`, `test_info_and_lists_exit_zero`, `test_bad_input_exit_codes`, `test_plot_without_fits_returns_unsupported`, `test_existing_file_requires_overwrite`, `test_merge_bad_labels_clean_errors`, `test_unexpected_exception_is_internal_error`, `test_export_analyses_and_long_smoke`; `test_plot_data_regression.py::test_plot_data_unchanged` (cases `cli_plot_raw`, `cli_plot_fitted`, `cli_plot_summary`) |
+| FR-033 | Met | `cli.py` `_export_table`; `export.py` `flatten_columns` | `test_cli.py::test_wide_and_long_exports_hold_every_source_observation`, `test_wide_export_keeps_x_and_replicate_headers`, `test_wide_export_oneway_and_row_titles_headers`, `test_long_export_has_provenance_columns` |
+| FR-034 | Partly | `export.py` `safe_filename`, `write_csv` | `test_cli.py::test_hostile_title_exports_one_safe_file`, `test_colliding_titles_get_unique_files`, `test_existing_file_requires_overwrite`; `test_export.py::test_safe_filename_cases`, `test_safe_filename_case_insensitive_and_long_dedupe`, `test_write_csv_refuses_overwrite` |
+| FR-035 | Met | `export.py` `write_manifest`; `cli.py` `--manifest` | `test_cli.py::test_manifest_lists_inputs_counts_warnings_and_outputs`, `test_same_inputs_give_the_same_manifest`, `test_manifest_on_merge_and_plot_and_warnings`, `test_manifest_path_may_not_replace_an_export`; `test_export.py::test_write_manifest_has_the_documented_keys` |
+| FR-036 | Met | `cli.py` `cmd_plot` | `test_plot_data_regression.py::test_plot_data_unchanged` (case `cli_plot_fitted`); `test_fitted_path.py::test_cli_plot_fitted_unsupported_model_returns_4`; `test_plot_theme_library.py::test_cli_plot_accepts_presentation_options_and_exports_every_format` |
+| FR-037 | Met | `__init__.py` exports | `test_public_api.py::test_documented_imports`, `test_prd_example_runs` |
+| FR-038 | Partly | `docs/DATA_CONTRACT.md`; `testing/baselines/plot_data` | `test_plot_data_regression.py::test_plot_data_unchanged`, `test_every_case_has_a_baseline`; `test_cli.py::test_long_export_has_provenance_columns` |
+| FR-039 | Partly | `testing/fixtures.py` `make_prism`; `testing/conftest.py` `sample_prism` | `test_public_api.py::test_prd_example_runs`; synthetic fixtures used across the suite |
+
+## Acceptance scenarios
+
+| ID | Status | Code | Tests |
+|---|---|---|---|
+| AT-01 Inventory | Met | `cli.py` `cmd_info`, `cmd_list_tables`, `cmd_list_analyses`; `parser.py` `PrismParser.summarize` | `test_cli.py::test_inventory_counts_labels_and_stable_uids` (counts, listed labels, table, dataset and analysis UIDs equal to the archive ids on two parses), `test_info_and_lists_exit_zero`; `test_library_tables.py::test_inventory_partial_success_and_unique_datasets` |
+| AT-02 Preserve measurements | Met | `cli.py` `_export_table`, `cmd_export_long` | `test_cli.py::test_wide_and_long_exports_hold_every_source_observation`, `test_wide_export_keeps_x_and_replicate_headers`; `test_extraction_fidelity.py::test_xy_replicates_cell_by_cell`; `test_real_file_audit.py::test_parsed_tables_hold_every_numeric_cell_of_the_archive` (real files) |
+| AT-03 MultiIndex | Met | `extractors/data.py` `read_data_sheet`; `TableModel.to_long_format` | `test_long_format.py::test_combined_axes_x_is_measured_x`; `test_cli.py::test_wide_export_oneway_and_row_titles_headers` |
+| AT-04 No overwrite | Met | `models/containers.py` `PrismDoc.concat`; `cli.py` `cmd_merge` | `test_cli.py::test_merge_keeps_same_titled_tables_and_fits_of_two_files`, `test_merge_default_labels_keep_both_files`; `test_export.py::test_concat_collision_raises`; `test_real_file_audit.py::test_merge_keeps_every_measurement_once` (real files) |
+| AT-05 Saved-fit lookup | Met | `curves.py` `predict_from_x`, `predict_from_y`, `predict_from_ecx`; `skills/prism_data_table/data_table.py` `ecx_table` | `test_saved_curves.py::test_saved_hill_midpoint_and_round_trip`, `test_scientific_predictions_require_supported_equation_and_parameters`; `test_ecx_table.py::test_ic_levels_solve_the_complementary_ecx` (IC10 / IC90 of a known fit) |
+| AT-06 Fit QC | Met | `plotting/quality.py` `FitFilter`; `plotting/plotter.py` `prepare_fitted`, `plot_analysis_summary` | `test_group_review.py::test_fit_review_retains_exclusions_and_reports_reasons`; `test_library_plots.py::test_approved_fit_exclusion_keeps_raw_values_and_numeric_table`; `test_ecx_table.py::test_select_ecx_filters_and_counts_hidden_rows_by_reason` |
+| AT-07 Grouped aggregation | Met | `plotting/aggregation.py` `summarize_aggregated_fits`; `plotting/plotter.py` `plot_aggregated` | `test_library_plots.py::test_aggregate_members_equal_weight_and_missing_counts` (replicate-first raw mean), `test_member_curve_mean_and_range_and_the_range_legend_wording` (member-curve mean, min, max; legend says member fit range, never confidence); `test_plot_theme_library.py::test_l8_aggregate_titles_and_range_wording` |
+| AT-08 Static figures | Partly | `plotting/plotter.py`; `plotting/export.py` `export_figure_set`; `cli.py` `cmd_plot` | `test_plot_data_regression.py::test_plot_data_unchanged`; `test_plot_theme_library.py::test_cli_plot_accepts_presentation_options_and_exports_every_format`; `test_figure_exports.py::test_every_figure_tool_writes_full_set` |
+| AT-09 Recoverable unsupported content | Met | `extractors/analysis.py` `_process_analysis`; `models/results.py` `parse_results` | `test_extraction_fidelity.py::test_unsupported_analysis_coexists_with_supported`; `test_intake_report.py::test_unsupported_analysis_is_info`. The intake record for an unsupported analysis has level `info`, not `warning`. |
+| AT-10 Invalid file security | Met | `extractors/base.py` `validate_prism_archive`; `cli.py` `main` | `test_cli.py::test_traversal_archive_exits_nonzero_and_writes_nothing`, `test_bad_input_exit_codes`; `test_archive_safety.py::test_hostile_archive_rejected`, `test_temp_dir_removed_after_success_and_failure` |
+| AT-11 Clean install | Partly | `pyproject.toml` dependencies | `test_public_api.py::test_numpy_is_declared`, `test_prd_example_runs` |
+| AT-12 Reproducibility | Met | `export.py` `write_manifest`; `cli.py` `--manifest` | `test_cli.py::test_same_inputs_give_the_same_manifest` (manifest and CSV bytes equal across two output folders); `test_plot_data_regression.py::test_snapshot_is_deterministic` |

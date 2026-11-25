@@ -1,0 +1,838 @@
+[
+ {
+  "case": "plot_raw",
+  "profile": "teams",
+  "file": "plot_raw_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   486
+  ],
+  "bytes": 57974
+ },
+ {
+  "case": "plot_raw",
+  "profile": "publication",
+  "file": "plot_raw_publication.png",
+  "issues": [],
+  "rendered_px": [
+   3000,
+   1140
+  ],
+  "bytes": 127471
+ },
+ {
+  "case": "plot_fitted",
+  "profile": "teams",
+  "file": "plot_fitted_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   703
+  ],
+  "bytes": 103793
+ },
+ {
+  "case": "plot_fitted",
+  "profile": "publication",
+  "file": "plot_fitted_publication.png",
+  "issues": [],
+  "rendered_px": [
+   3000,
+   1519
+  ],
+  "bytes": 205416
+ },
+ {
+  "case": "plot_summary",
+  "profile": "teams",
+  "file": "plot_summary_1_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   921
+  ],
+  "bytes": 102952
+ },
+ {
+  "case": "plot_summary",
+  "profile": "teams",
+  "file": "plot_summary_2_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   921
+  ],
+  "bytes": 103098
+ },
+ {
+  "case": "plot_summary",
+  "profile": "publication",
+  "file": "plot_summary_1_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2910,
+   2095
+  ],
+  "bytes": 232755
+ },
+ {
+  "case": "plot_summary",
+  "profile": "publication",
+  "file": "plot_summary_2_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2910,
+   2095
+  ],
+  "bytes": 232667
+ },
+ {
+  "case": "plot_data_table",
+  "profile": "teams",
+  "file": "plot_data_table_1_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   1024
+  ],
+  "bytes": 135832
+ },
+ {
+  "case": "plot_data_table",
+  "profile": "teams",
+  "file": "plot_data_table_2_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   668
+  ],
+  "bytes": 91319
+ },
+ {
+  "case": "plot_data_table",
+  "profile": "publication",
+  "file": "plot_data_table_1_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2100,
+   2100
+  ],
+  "bytes": 315475
+ },
+ {
+  "case": "plot_data_table",
+  "profile": "publication",
+  "file": "plot_data_table_2_publication.png",
+  "issues": [],
+  "rendered_px": [
+   3000,
+   1995
+  ],
+  "bytes": 198807
+ },
+ {
+  "case": "plot_data_table_padding50",
+  "profile": "teams",
+  "file": "plot_data_table_padding50_1_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   1024
+  ],
+  "bytes": 131190
+ },
+ {
+  "case": "plot_data_table_padding50",
+  "profile": "teams",
+  "file": "plot_data_table_padding50_2_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   668
+  ],
+  "bytes": 88871
+ },
+ {
+  "case": "plot_data_table_padding50",
+  "profile": "publication",
+  "file": "plot_data_table_padding50_1_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2100,
+   2100
+  ],
+  "bytes": 300513
+ },
+ {
+  "case": "plot_data_table_padding50",
+  "profile": "publication",
+  "file": "plot_data_table_padding50_2_publication.png",
+  "issues": [],
+  "rendered_px": [
+   3000,
+   1995
+  ],
+  "bytes": 193291
+ },
+ {
+  "case": "plot_data_table_no_overlay",
+  "profile": "teams",
+  "file": "plot_data_table_no_overlay_1_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   1024
+  ],
+  "bytes": 93770
+ },
+ {
+  "case": "plot_data_table_no_overlay",
+  "profile": "teams",
+  "file": "plot_data_table_no_overlay_2_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   668
+  ],
+  "bytes": 63714
+ },
+ {
+  "case": "plot_data_table_no_overlay",
+  "profile": "publication",
+  "file": "plot_data_table_no_overlay_1_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2100,
+   2100
+  ],
+  "bytes": 204896
+ },
+ {
+  "case": "plot_data_table_no_overlay",
+  "profile": "publication",
+  "file": "plot_data_table_no_overlay_2_publication.png",
+  "issues": [],
+  "rendered_px": [
+   3000,
+   1995
+  ],
+  "bytes": 130169
+ },
+ {
+  "case": "plot_data_table_linear_x",
+  "profile": "teams",
+  "file": "plot_data_table_linear_x_1_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   1024
+  ],
+  "bytes": 111979
+ },
+ {
+  "case": "plot_data_table_linear_x",
+  "profile": "teams",
+  "file": "plot_data_table_linear_x_2_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   668
+  ],
+  "bytes": 78365
+ },
+ {
+  "case": "plot_data_table_linear_x",
+  "profile": "publication",
+  "file": "plot_data_table_linear_x_1_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2100,
+   2100
+  ],
+  "bytes": 269065
+ },
+ {
+  "case": "plot_data_table_linear_x",
+  "profile": "publication",
+  "file": "plot_data_table_linear_x_2_publication.png",
+  "issues": [],
+  "rendered_px": [
+   3000,
+   1995
+  ],
+  "bytes": 174513
+ },
+ {
+  "case": "plot_fit_parameters_jitter",
+  "profile": "teams",
+  "file": "plot_fit_parameters_jitter_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   1024
+  ],
+  "bytes": 81547
+ },
+ {
+  "case": "plot_fit_parameters_jitter",
+  "profile": "publication",
+  "file": "plot_fit_parameters_jitter_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2100,
+   2100
+  ],
+  "bytes": 173008
+ },
+ {
+  "case": "plot_fit_parameters_bar",
+  "profile": "teams",
+  "file": "plot_fit_parameters_bar_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   1024
+  ],
+  "bytes": 88789
+ },
+ {
+  "case": "plot_fit_parameters_bar",
+  "profile": "publication",
+  "file": "plot_fit_parameters_bar_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2100,
+   2100
+  ],
+  "bytes": 188106
+ },
+ {
+  "case": "plot_table_fits",
+  "profile": "teams",
+  "file": "plot_table_fits_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   1024
+  ],
+  "bytes": 78990
+ },
+ {
+  "case": "plot_table_fits",
+  "profile": "publication",
+  "file": "plot_table_fits_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2100,
+   2100
+  ],
+  "bytes": 160965
+ },
+ {
+  "case": "plot_table_ecx",
+  "profile": "teams",
+  "file": "plot_table_ecx_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   1024
+  ],
+  "bytes": 85632
+ },
+ {
+  "case": "plot_table_ecx",
+  "profile": "publication",
+  "file": "plot_table_ecx_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2100,
+   2100
+  ],
+  "bytes": 176895
+ },
+ {
+  "case": "plot_table_data",
+  "profile": "teams",
+  "file": "plot_table_data_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   1024
+  ],
+  "bytes": 61192
+ },
+ {
+  "case": "plot_table_data",
+  "profile": "publication",
+  "file": "plot_table_data_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2100,
+   2100
+  ],
+  "bytes": 124946
+ },
+ {
+  "case": "render_table_image_fits",
+  "profile": "teams",
+  "file": "render_table_image_fits_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1023,
+   541
+  ],
+  "bytes": 92961
+ },
+ {
+  "case": "render_table_image_fits",
+  "profile": "publication",
+  "file": "render_table_image_fits_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2992,
+   1583
+  ],
+  "bytes": 317837
+ },
+ {
+  "case": "render_table_image_ecx",
+  "profile": "teams",
+  "file": "render_table_image_ecx_teams.png",
+  "issues": [],
+  "rendered_px": [
+   803,
+   1020
+  ],
+  "bytes": 190491
+ },
+ {
+  "case": "render_table_image_ecx",
+  "profile": "publication",
+  "file": "render_table_image_ecx_publication.png",
+  "issues": [],
+  "rendered_px": [
+   1650,
+   2097
+  ],
+  "bytes": 823128
+ },
+ {
+  "case": "review_raw",
+  "profile": "teams",
+  "file": "review_raw_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   790
+  ],
+  "bytes": 122609
+ },
+ {
+  "case": "review_raw",
+  "profile": "publication",
+  "file": "review_raw_publication.png",
+  "issues": [],
+  "rendered_px": [
+   3000,
+   1657
+  ],
+  "bytes": 197833
+ },
+ {
+  "case": "review_fitted",
+  "profile": "teams",
+  "file": "review_fitted_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   819
+  ],
+  "bytes": 168124
+ },
+ {
+  "case": "review_fitted",
+  "profile": "publication",
+  "file": "review_fitted_publication.png",
+  "issues": [],
+  "rendered_px": [
+   3000,
+   1726
+  ],
+  "bytes": 312690
+ },
+ {
+  "case": "review_parameters_bar",
+  "profile": "teams",
+  "file": "review_parameters_bar_1_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   921
+  ],
+  "bytes": 128431
+ },
+ {
+  "case": "review_parameters_bar",
+  "profile": "teams",
+  "file": "review_parameters_bar_2_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   921
+  ],
+  "bytes": 127926
+ },
+ {
+  "case": "review_parameters_bar",
+  "profile": "teams",
+  "file": "review_parameters_bar_3_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   921
+  ],
+  "bytes": 128771
+ },
+ {
+  "case": "review_parameters_bar",
+  "profile": "teams",
+  "file": "review_parameters_bar_4_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   921
+  ],
+  "bytes": 140305
+ },
+ {
+  "case": "review_parameters_bar",
+  "profile": "publication",
+  "file": "review_parameters_bar_1_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2910,
+   2095
+  ],
+  "bytes": 252521
+ },
+ {
+  "case": "review_parameters_bar",
+  "profile": "publication",
+  "file": "review_parameters_bar_2_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2910,
+   2095
+  ],
+  "bytes": 253693
+ },
+ {
+  "case": "review_parameters_bar",
+  "profile": "publication",
+  "file": "review_parameters_bar_3_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2910,
+   2095
+  ],
+  "bytes": 255297
+ },
+ {
+  "case": "review_parameters_bar",
+  "profile": "publication",
+  "file": "review_parameters_bar_4_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2910,
+   2095
+  ],
+  "bytes": 276222
+ },
+ {
+  "case": "review_parameters_jitter",
+  "profile": "teams",
+  "file": "review_parameters_jitter_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   921
+  ],
+  "bytes": 115782
+ },
+ {
+  "case": "review_parameters_jitter",
+  "profile": "publication",
+  "file": "review_parameters_jitter_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2910,
+   2095
+  ],
+  "bytes": 237784
+ },
+ {
+  "case": "review_aggregate_mean",
+  "profile": "teams",
+  "file": "review_aggregate_mean_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   704
+  ],
+  "bytes": 53285
+ },
+ {
+  "case": "review_aggregate_mean",
+  "profile": "publication",
+  "file": "review_aggregate_mean_publication.png",
+  "issues": [],
+  "rendered_px": [
+   3000,
+   2100
+  ],
+  "bytes": 114894
+ },
+ {
+  "case": "review_aggregate_range",
+  "profile": "teams",
+  "file": "review_aggregate_range_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   704
+  ],
+  "bytes": 55420
+ },
+ {
+  "case": "review_aggregate_range",
+  "profile": "publication",
+  "file": "review_aggregate_range_publication.png",
+  "issues": [],
+  "rendered_px": [
+   3000,
+   2100
+  ],
+  "bytes": 117501
+ },
+ {
+  "case": "cli_plot_raw",
+  "profile": "teams",
+  "file": "cli_plot_raw_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   486
+  ],
+  "bytes": 57974
+ },
+ {
+  "case": "cli_plot_raw",
+  "profile": "publication",
+  "file": "cli_plot_raw_publication.png",
+  "issues": [],
+  "rendered_px": [
+   3000,
+   1140
+  ],
+  "bytes": 127471
+ },
+ {
+  "case": "cli_plot_fitted",
+  "profile": "teams",
+  "file": "cli_plot_fitted_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   703
+  ],
+  "bytes": 103793
+ },
+ {
+  "case": "cli_plot_fitted",
+  "profile": "publication",
+  "file": "cli_plot_fitted_publication.png",
+  "issues": [],
+  "rendered_px": [
+   3000,
+   1519
+  ],
+  "bytes": 205416
+ },
+ {
+  "case": "cli_plot_summary",
+  "profile": "teams",
+  "file": "cli_plot_summary_1_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   921
+  ],
+  "bytes": 102952
+ },
+ {
+  "case": "cli_plot_summary",
+  "profile": "teams",
+  "file": "cli_plot_summary_2_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   921
+  ],
+  "bytes": 103098
+ },
+ {
+  "case": "cli_plot_summary",
+  "profile": "publication",
+  "file": "cli_plot_summary_1_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2910,
+   2095
+  ],
+  "bytes": 232755
+ },
+ {
+  "case": "cli_plot_summary",
+  "profile": "publication",
+  "file": "cli_plot_summary_2_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2910,
+   2095
+  ],
+  "bytes": 232667
+ },
+ {
+  "case": "stress_long_labels",
+  "profile": "teams",
+  "file": "stress_long_labels_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   1024
+  ],
+  "bytes": 89263
+ },
+ {
+  "case": "stress_long_labels",
+  "profile": "publication",
+  "file": "stress_long_labels_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2100,
+   2100
+  ],
+  "bytes": 188748
+ },
+ {
+  "case": "stress_many_categories",
+  "profile": "teams",
+  "file": "stress_many_categories_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   668
+  ],
+  "bytes": 57070
+ },
+ {
+  "case": "stress_many_categories",
+  "profile": "publication",
+  "file": "stress_many_categories_publication.png",
+  "issues": [],
+  "rendered_px": [
+   3000,
+   1995
+  ],
+  "bytes": 112982
+ },
+ {
+  "case": "stress_many_series",
+  "profile": "teams",
+  "file": "stress_many_series_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   668
+  ],
+  "bytes": 104447
+ },
+ {
+  "case": "stress_many_series",
+  "profile": "publication",
+  "file": "stress_many_series_publication.png",
+  "issues": [],
+  "rendered_px": [
+   3000,
+   1995
+  ],
+  "bytes": 220675
+ },
+ {
+  "case": "stress_missing_values",
+  "profile": "teams",
+  "file": "stress_missing_values_1_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   1024
+  ],
+  "bytes": 93111
+ },
+ {
+  "case": "stress_missing_values",
+  "profile": "teams",
+  "file": "stress_missing_values_2_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   668
+  ],
+  "bytes": 63404
+ },
+ {
+  "case": "stress_missing_values",
+  "profile": "publication",
+  "file": "stress_missing_values_1_publication.png",
+  "issues": [],
+  "rendered_px": [
+   2100,
+   2100
+  ],
+  "bytes": 203813
+ },
+ {
+  "case": "stress_missing_values",
+  "profile": "publication",
+  "file": "stress_missing_values_2_publication.png",
+  "issues": [],
+  "rendered_px": [
+   3000,
+   1995
+  ],
+  "bytes": 129568
+ },
+ {
+  "case": "stress_ecx_guides",
+  "profile": "teams",
+  "file": "stress_ecx_guides_teams.png",
+  "issues": [],
+  "rendered_px": [
+   1024,
+   849
+  ],
+  "bytes": 178672
+ },
+ {
+  "case": "stress_ecx_guides",
+  "profile": "publication",
+  "file": "stress_ecx_guides_publication.png",
+  "issues": [],
+  "rendered_px": [
+   3000,
+   1795
+  ],
+  "bytes": 362434
+ }
+]

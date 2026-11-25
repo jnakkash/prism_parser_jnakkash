@@ -1,0 +1,135 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "Architecture Deep Dive — Architect / System Design",
+  "description": "For architects and tech leads: module boundaries, design tradeoffs, extraction pipeline, and risk hotspots in the prism_extractor library.",
+  "ref": "v4",
+  "steps": [
+    {
+      "title": "1. Orientation — Public API Surface",
+      "file": "prism_extractor/__init__.py",
+      "line": 7,
+      "description": "**S:** This is the public surface of the `prism_extractor` package — five symbols and nothing else.\n\n**M:** The `__init__.py` re-exports `PrismParser` (orchestrator), `PrismDoc` / `TableModel` / `AnalysisModel` (data containers), and `PrismPlotter` (visualization). Consumers never import from submodules directly.\n\n**I:** This is a deliberate API contract. Every internal refactor — new extractor, new model subclass, new plotting backend — is invisible to consumers as long as these five names stay stable.\n\n**G:** `PrismPlotter` is the only non-data export and drags in matplotlib/plotly/seaborn as transitive dependencies. If you ever need a lightweight 'parse-only' install, this coupling will need to be broken (e.g., optional extras in pyproject.toml)."
+    },
+    {
+      "title": "2. Package Boundaries — Directory Map",
+      "directory": "prism_extractor",
+      "description": "**S:** The package is organized into four subpackages: `models/`, `extractors/`, `plotting/`, plus the top-level `parser.py` and `cli.py`.\n\n**M:** Each subpackage owns a single concern:\n- `models/` — Pydantic + dataclass schemas (no I/O)\n- `extractors/` — file I/O, ZIP extraction, JSON/CSV parsing\n- `plotting/` — visualization dispatch (seaborn / plotly backends)\n- `parser.py` — orchestrator that wires extractors together\n- `cli.py` — argparse CLI entry point\n\n**I:** The dependency graph is strictly layered: `cli → parser → extractors → models`. Plotting sits beside the parser, not below it. This means `models` can be tested in isolation with no filesystem.\n\n**G:** There is no dependency injection or interface abstraction between layers — `parser.py` directly imports `DataExtractor` and `AnalysisExtractor` by class name. Swapping an extractor implementation requires editing `parser.py`."
+    },
+    {
+      "title": "3. Domain Constants — The Prism Type System",
+      "file": "prism_extractor/models/constants.py",
+      "line": 7,
+      "description": "**S:** Three string enums define the Prism file's type system: `SheetTypes`, `DataFormats`, and `AnalysisTypes`.\n\n**M:** `SheetTypes` maps to the five sheet kinds inside a `.prism` ZIP (DataSheet, AnalysisSheet, ResultsSheet, FENGraphSheet, InfoSheet). `DataFormats` captures how Y-data is laid out (replicates, mean±SEM, survival, etc.). `AnalysisTypes` enumerates the statistical methods.\n\n**I:** These enums are the Rosetta Stone between GraphPad's internal JSON schema and our Python models. Every branching decision in the extractors traces back here.\n\n**G:** `DataFormats` is declared but never checked at runtime — the extractors infer format from structural cues (presence of `xDataSet`, `rowTitlesDataSet`) rather than matching against these enum values. This is a latent inconsistency; if GraphPad adds a new format, the enums won't catch it."
+    },
+    {
+      "title": "4. Pydantic Parsers — Metadata Contracts",
+      "file": "prism_extractor/models/parsers.py",
+      "line": 10,
+      "description": "**S:** `DocumentMeta` and `AnalysisParameters` are the two Pydantic models that parse raw JSON from the `.prism` archive.\n\n**M:** Both use `model_config = {\"extra\": \"allow\"}`, which means unknown fields are silently kept rather than rejected. `DocumentMeta` aliases `sheetAttributesMap` → `sheet_attributes_map` for Pythonic access. `AnalysisParameters` captures `analysisClass`, `parameters`, and `constants` as open dicts.\n\n**I:** The `extra = \"allow\"` policy is a deliberate resilience choice — GraphPad regularly adds new fields to their JSON schema, and strict validation would break parsing on every Prism update.\n\n**G:** The flip side: typos in field access (`meta.sheeet_attributes_map`) silently return `None` instead of raising. There is no schema version check, so if GraphPad renames a field the extractor silently loses data."
+    },
+    {
+      "title": "5. Container Hierarchy — The Table Model Family",
+      "file": "prism_extractor/models/containers.py",
+      "line": 15,
+      "selection": {
+        "start": { "line": 15, "character": 1 },
+        "end": { "line": 27, "character": 50 }
+      },
+      "description": "**S:** `TableModel` is the base dataclass that wraps a `pd.DataFrame` with Prism context (sheet_id, column_map, metadata).\n\n**M:** Three subclasses specialize it: `XYTableModel` (numeric X-axis + Y replicates), `GroupedTableModel` (categorical row titles), and `OneWayTableModel` (no X-axis). Each overrides `to_long_format()` to produce a tidy DataFrame suitable for plotting or export.\n\n**I:** This is the core polymorphism in the system. The `DataExtractor._make_table()` factory picks the right subclass based on metadata, and downstream code (plotter, CLI export) works through the base `TableModel` interface.\n\n**G:** The subclasses are empty dataclasses except for `to_long_format()` overrides — there's no structural difference in the stored `data` DataFrame. The subclass identity is metadata, not shape. If you need to serialize/deserialize, you'll need a type discriminator field."
+    },
+    {
+      "title": "6. PrismDoc — The Root Aggregate",
+      "file": "prism_extractor/models/containers.py",
+      "line": 199,
+      "description": "**S:** `PrismDoc` is the root document container — the single object returned by `PrismParser.parse()`.\n\n**M:** It holds three dictionaries keyed by human-readable title: `tables` (Dict[str, TableModel]), `analyses` (Dict[str, AnalysisModel]), and `raw_datasets` (Dict[str, Any]). The `concat()` classmethod merges multiple docs with optional prefix labeling to avoid key collisions.\n\n**I:** Everything downstream — CLI, plotter, bot — operates on a `PrismDoc`. It is the single aggregate root in DDD terms. The `concat()` method enables the `merge` CLI command for multi-file experiments.\n\n**G:** Keys are human-readable titles from the Prism file, not UUIDs. If a user names two data sheets identically, the second silently overwrites the first. The `concat()` method only guards against this when `labels` are provided."
+    },
+    {
+      "title": "7. Base Extractor — ZIP-to-Tempdir Strategy",
+      "file": "prism_extractor/extractors/base.py",
+      "line": 14,
+      "selection": {
+        "start": { "line": 14, "character": 1 },
+        "end": { "line": 43, "character": 22 }
+      },
+      "description": "**S:** `PrismExtractor` is the base class for all extractors. It owns the temp directory lifecycle.\n\n**M:** A `.prism` file is actually a ZIP archive. `extract()` unzips to a `tempfile.mkdtemp()` directory, parses `document.json` into a `DocumentMeta`, and returns a bare `PrismDoc`. Cleanup is deferred — the caller must call `cleanup()` explicitly.\n\n**I:** This deferred-cleanup pattern is the reason the parser's `try/finally` block exists. Both `DataExtractor` and `AnalysisExtractor` need access to the same temp directory, so cleanup must wait until both are done.\n\n**G:** If `extract()` fails mid-way, it cleans up and re-raises. But if caller code crashes between `extract()` and `cleanup()`, the temp directory leaks. There is no `__del__` or context manager (`with`) protocol — this is a known resource leak risk."
+    },
+    {
+      "title": "8. DataExtractor — The Heavy Lifter",
+      "file": "prism_extractor/extractors/data.py",
+      "line": 17,
+      "selection": {
+        "start": { "line": 17, "character": 1 },
+        "end": { "line": 28, "character": 22 }
+      },
+      "description": "**S:** `DataExtractor` inherits `PrismExtractor` and adds table extraction. Its `extract()` calls `super().extract()` then populates the `PrismDoc` with tables and raw datasets.\n\n**M:** The extraction pipeline follows the Prism archive's internal structure: `document.json` → list of data sheet IDs → per-sheet `sheet.json` → table UID → `data/tables/{uid}/data.csv`. Column names come from `data/sets/{dataset_id}.json`. Replicates are detected when CSV columns outnumber named datasets.\n\n**I:** This class contains the most complex logic in the codebase — it must handle four table formats (XY, grouped, one-way, multi-index) and arbitrarily many replicate columns. Every new Prism format variant will require changes here.\n\n**G:** Error handling is `try/except` with `print()` — extraction errors for one sheet are swallowed and the sheet is silently skipped. In production (bot), these prints go to stdout and are invisible to the user."
+    },
+    {
+      "title": "9. Replicate Detection — Column Count Heuristic",
+      "file": "prism_extractor/extractors/data.py",
+      "line": 174,
+      "selection": {
+        "start": { "line": 174, "character": 1 },
+        "end": { "line": 216, "character": 16 }
+      },
+      "description": "**S:** `_handle_replicates()` decides whether the CSV has simple columns or a MultiIndex with replicate sub-columns.\n\n**M:** If `num_csv_cols == num_datasets`, columns map 1:1. If `num_csv_cols > num_datasets`, it assumes each dataset has `num_csv_cols // num_datasets` replicates (with remainder distributed left-to-right) and creates a `pd.MultiIndex` with `(Dataset, Replicate)` levels.\n\n**I:** This is the most fragile heuristic in the system. It works for the common case (equal replicates per dataset) but assumes a uniform distribution of extra columns.\n\n**G:** If a Prism file has unequal replicates per dataset (e.g., dataset A has 3 reps, dataset B has 2), this algorithm will misalign columns. There is no metadata in the archive to disambiguate — the heuristic is all we have."
+    },
+    {
+      "title": "10. AnalysisExtractor — Results Pipeline",
+      "file": "prism_extractor/extractors/analysis.py",
+      "line": 14,
+      "description": "**S:** `AnalysisExtractor` walks the `analyses/` directory inside the extracted archive and builds `AnalysisModel` objects.\n\n**M:** For each analysis subdirectory, it reads `parameters.json` (analysis type and config), `sheet.json` (input dataset UIDs), and `results.json` (fitted values). Results are fed through the `parse_results()` registry function to produce typed result models.\n\n**I:** The extractor is designed for extension — adding a new analysis type means writing a new result model class and registering it in `_REGISTRY`. The raw JSON is always preserved in `raw_results` as a fallback.\n\n**G:** `AnalysisExtractor.extract()` calls `super().extract()` which re-unzips the file into a *new* temp directory. That's why `parser.py` manually assigns `analysis_extractor.temp_dir = data_extractor.temp_dir` — to reuse the existing extraction. If you call `AnalysisExtractor.extract()` standalone, it works but wastes I/O."
+    },
+    {
+      "title": "11. Results Registry — Type-Safe Analysis Parsing",
+      "file": "prism_extractor/models/results.py",
+      "line": 53,
+      "selection": {
+        "start": { "line": 53, "character": 1 },
+        "end": { "line": 57, "character": 42 }
+      },
+      "description": "**S:** `NonlinearRegressionResults` is the only implemented result model. It demonstrates the pattern for typed analysis parsing.\n\n**M:** A `@model_validator(mode=\"before\")` transformer reshapes the deeply nested Prism JSON into flat `DatasetFit` objects with `ParameterResult` and `GoodnessOfFit` components. The `_REGISTRY` dict maps `analysisClass` strings to model classes.\n\n**I:** This registry pattern is the official extension point: to support ANOVA, survival analysis, or t-tests, you add a model class with a `_transform` validator and register it. All other code (extractor, container, CLI) picks it up automatically.\n\n**G:** `AnalysisResults` is a type alias, not a union — it's just `NonlinearRegressionResults`. When you add a second model, you need to make this a proper `Union[...]` type or downstream type checking breaks. The TODO is implicit."
+    },
+    {
+      "title": "12. The Parser Orchestrator — Wiring It Together",
+      "file": "prism_extractor/parser.py",
+      "line": 37,
+      "selection": {
+        "start": { "line": 37, "character": 1 },
+        "end": { "line": 76, "character": 40 }
+      },
+      "description": "**S:** `PrismParser.parse()` is the single method that runs the full extraction pipeline.\n\n**M:** The sequence is: (1) `DataExtractor.extract()` → `PrismDoc` with tables, (2) create `AnalysisExtractor` and share the temp directory, (3) `_extract_analyses()` populates the doc with analyses, (4) `_build_col_uid_map()` resolves dataset-column UIDs to human-readable table titles, (5) `finally` block cleans up temp dir.\n\n**I:** The temp-dir sharing between extractors is the key architectural coupling. It avoids double-extraction but creates an implicit contract: `DataExtractor` must run first, and its temp directory must remain intact until `AnalysisExtractor` finishes.\n\n**G:** `_build_col_uid_map()` is a module-level function, not a method — it accesses the raw archive directly. If the archive structure changes, this function fails silently (returns empty dict) and analyses lose their human-readable `input_tables` names."
+    },
+    {
+      "title": "13. Plotting — Backend-Agnostic Dispatch",
+      "file": "prism_extractor/plotting/plotter.py",
+      "line": 15,
+      "description": "**S:** `PrismPlotter` provides three plot types — `plot_raw()`, `plot_fitted()`, `plot_analysis_summary()` — across two static backends (seaborn, matplotlib).\n\n**M:** The plotter uses a Strategy pattern: `_backend()` returns the renderer module (`_sns`), and the public methods prepare data into long-format DataFrames then delegate rendering. `figure_mode` controls layout (single / panel / separate). `group_by` partitions data by table, analysis, or prism_source.\n\n**I:** The data preparation is backend-agnostic (always produces tidy DataFrames), so adding a third backend (e.g., Altair, Bokeh) only requires implementing the renderer interface — no plotter logic changes.\n\n**G:** `plot_fitted()` draws only curves from validated saved Prism equations (legacy `generate_predicted` path removed 2026-11-23). Fits without a supported saved equation draw nothing."
+    },
+    {
+      "title": "14. Curve Generation — Saved Equations Only",
+      "file": "prism_extractor/plotting/curves.py",
+      "line": 11,
+      "description": "**S:** `plotting/curves.py` no longer generates curves; only the `hue_col` helper remains. Fitted curves come from validated saved Prism equations.\n\n**M:** The reviewed fitted path evaluates the saved equation and its parameters. The legacy `generate_predicted` 4PL/log10(x) generator was removed on 2026-11-23.\n\n**I:** Unsupported or missing equations produce no curve instead of a guessed Hill curve.\n\n**G:** The default fitted figure shows concentration on a linear axis (log with `xscale=\"log\"`)."
+    },
+    {
+      "title": "15. CLI — User-Facing Commands",
+      "file": "prism_extractor/cli.py",
+      "line": 1,
+      "description": "**S:** `cli.py` defines 8 argparse commands: `info`, `list-tables`, `list-analyses`, `export-tables`, `export-analyses`, `export-long`, `plot`, and `merge`.\n\n**M:** Each command follows the same pattern: parse args → `PrismParser(file).parse()` → operate on the `PrismDoc`. The CLI is registered as `prism = \"prism_extractor.cli:main\"` in `pyproject.toml`, so `pip install` makes `prism` available globally.\n\n**I:** The CLI is the primary user interface for the library. Every new capability in the parser or plotter should get a corresponding CLI command.\n\n**G:** Every command calls `parse()` independently — there's no caching. Running `prism info f.prism && prism list-tables f.prism` extracts the ZIP twice. For large files or batch operations, this is a performance concern."
+    },
+    {
+      "title": "16. Bot Integration — Teams Agent Layer",
+      "file": "app.py",
+      "line": 1,
+      "description": "**S:** `app.py` is a Microsoft 365 Agents SDK bot that exposes the prism_extractor via a Teams chat interface.\n\n**M:** Inbound messages are routed through an Azure OpenAI function-calling agent (`ai_agent.py`) with 16 tool functions. The AI model decides which tool to call based on natural-language input. A legacy slash-command router serves as fallback. Chat history is maintained per-conversation in a module-level dict.\n\n**I:** This is a separate application layer — it depends on the library but the library has zero knowledge of the bot. The boundary is clean: the bot imports `PrismParser` and `PrismPlotter` and calls the same API as the CLI.\n\n**G:** The bot adds Azure OpenAI, aiohttp, and the M365 Agents SDK as heavy dependencies. It lives at the repo root alongside the library — a monorepo-without-boundaries pattern. If the bot and library need different release cycles, they should be split into separate packages."
+    },
+    {
+      "title": "17. Risk Hotspots & Extension Points",
+      "description": "**Risk hotspots to watch:**\n\n1. **Temp directory lifecycle** (`base.py` / `parser.py`): No context manager, no `__del__`. Resource leak on crash.\n2. **Replicate heuristic** (`data.py:_handle_replicates`): Column-count division assumes uniform replicates. Will misalign on unequal counts.\n3. **Silent error swallowing** (`data.py`, `analysis.py`): `try/except` with `print()` means extraction failures are invisible to callers.\n4. **Duplicate table titles**: `PrismDoc.tables` dict keyed by user-supplied title — last-write-wins on collisions.\n5. **Single curve model** (`curves.py`): Only Hill/dose-response. Other fitted analyses get no visualization.\n\n**Clean extension points:**\n\n1. **New analysis types**: Add a Pydantic model to `results.py`, register in `_REGISTRY`.\n2. **New plotting backend**: Implement the renderer interface in `plotting/`, no plotter changes needed.\n3. **New table format**: Add a `TableModel` subclass in `containers.py`, update `_make_table()` factory."
+    },
+    {
+      "title": "18. What You Can Do Next",
+      "description": "You now have a complete map of the prism_extractor architecture: the layered dependency graph (CLI → Parser → Extractors → Models), the polymorphic table hierarchy, the registry-based analysis extension pattern, and the five key risk hotspots.\n\n**Recommended follow-up tours:**\n\n1. **New Joiner Onboarding** — setup, first parse, directory orientation\n2. **Feature Explainer: Analysis Pipeline** — deep dive into how a nonlinear regression flows from ZIP to summary DataFrame\n3. **Contributor Guide** — code style, safe areas to modify, testing conventions\n\n**Immediate actions for an architect:**\n- Add a context manager protocol to `PrismExtractor` to fix the temp-dir leak\n- Replace `print()` error handling with proper `logging` and error accumulation\n- Add a type discriminator to `TableModel` subclasses for serialization support"
+    }
+  ]
+}

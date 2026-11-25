@@ -1,0 +1,30 @@
+.playwright-mcp/
+.vscode/
+/.codex/hooks.json
+/graphify-out/
+/.ua/intermediate/
+/.ua/.trash-*/
+
+# Confidential: Prism data, results derived from it, chat recordings, logs and backups.
+# Never commit these; they stay on the local machine.
+*.prism
+*.pzf
+*.pzfx
+*.mhtml
+*.log
+*.zip
+*.pdf
+.env*
+!.env.sample
+!**/.env.sample
+/user_testing_logs/
+/docs/debug/
+/graphify-out/
+/.ua/
+/logs_extracted/
+/deploy-backups/
+/docs/archive/graphify/
+/devTools/build/
+/prism_parser-main/docs/acceptance_figures/
+/prism_parser-main/testing/test_screenshots/
+/prism_parser-main/testing/validation_test/*.mhtml

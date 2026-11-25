@@ -1,0 +1,741 @@
+---
+query: "@codebase  Yes, I would like a more accurate diagram that maps specific
+  files. You can analyze the code base"
+references:
+  - "File: /prism_parser-main/app.py"
+  - "File: /prism_parser-main/ai_agent.py"
+  - "File: /prism_parser-main/prism_extractor"
+  - "File: /prism_parser-main/prism_extractor/extractors/analysis.py"
+  - |-
+    Reference: Repository name: prism_parser
+    Owner: dualitastx
+    Current branch: v4
+    Default branch: main
+  - >+
+    Reference: <skills>
+
+    Here is a list of skills that contain domain specific knowledge on a variety
+    of topics.
+
+    Each skill comes with a description of the topic and a file path that
+    contains the detailed instructions.
+
+    When a user asks you to perform a task that falls within the domain of a
+    skill, use the #tool:read/readFile tool to acquire the full instructions
+    from the file URI.
+
+    <skill>
+
+    <name>appinsights-instrumentation</name>
+
+    <description>Guidance for instrumenting webapps with Azure Application
+    Insights. Provides telemetry patterns, SDK setup, and configuration
+    references. WHEN: how to instrument app, App Insights SDK, telemetry
+    patterns, what is App Insights, Application Insights guidance,
+    instrumentation examples, APM best practices.</description>
+
+    <file>c:\Users\Jacques
+    Nakkash\.agents\skills\appinsights-instrumentation\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-ai</name>
+
+    <description>Use for Azure AI: Search, Speech, OpenAI, Document
+    Intelligence. Helps with search, vector/hybrid search, speech-to-text,
+    text-to-speech, transcription, OCR. WHEN: AI Search, query search, vector
+    search, hybrid search, semantic search, speech-to-text, text-to-speech,
+    transcribe, OCR, convert text to speech.</description>
+
+    <file>c:\Users\Jacques Nakkash\.agents\skills\azure-ai\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-aigateway</name>
+
+    <description>Configure Azure API Management as an AI Gateway for AI models,
+    MCP tools, and agents. WHEN: semantic caching, token limit, content safety,
+    load balancing, AI model governance, MCP rate limiting, jailbreak detection,
+    add Azure OpenAI backend, add AI Foundry model, test AI gateway, LLM
+    policies, configure AI backend, token metrics, AI cost control, convert API
+    to MCP, import OpenAPI to gateway.</description>
+
+    <file>c:\Users\Jacques
+    Nakkash\.agents\skills\azure-aigateway\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-cloud-migrate</name>
+
+    <description>Assess and migrate cross-cloud workloads to Azure with
+    migration reports and code conversion. Supports AWS Lambda→Functions and GCP
+    Cloud Run→Container Apps. WHEN: migrate Lambda to Azure Functions, migrate
+    AWS to Azure, Lambda migration assessment, convert serverless to Azure,
+    migration readiness report, migrate from AWS, migrate from GCP, Cloud Run to
+    Container Apps, Cloud Run migration assessment.</description>
+
+    <file>c:\Users\Jacques
+    Nakkash\.agents\skills\azure-cloud-migrate\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-compliance</name>
+
+    <description>Run Azure compliance and security audits with azqr plus Key
+    Vault expiration checks. Covers best-practice assessment, resource review,
+    policy/compliance validation, and security posture checks. WHEN: compliance
+    scan, security audit, BEFORE running azqr (compliance cli tool), Azure best
+    practices, Key Vault expiration check, expired certificates, expiring
+    secrets, orphaned resources, compliance assessment.</description>
+
+    <file>c:\Users\Jacques
+    Nakkash\.agents\skills\azure-compliance\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-compute</name>
+
+    <description>Azure VM and VMSS router for recommendations, pricing,
+    autoscale, orchestration, and connectivity troubleshooting. WHEN: Azure VM,
+    VMSS, scale set, recommend, compare, server, website, burstable,
+    lightweight, VM family, workload, GPU, learning, simulation, dev/test,
+    backend, autoscale, load balancer, Flexible orchestration, Uniform
+    orchestration, cost estimate, connect, refused, Linux, black screen, reset
+    password, reach VM, port 3389, NSG, troubleshoot.</description>
+
+    <file>c:\Users\Jacques Nakkash\.agents\skills\azure-compute\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-cost</name>
+
+    <description>Unified Azure cost management: query historical costs, forecast
+    future spending, and optimize to reduce waste. WHEN: "Azure costs", "Azure
+    spending", "Azure bill", "cost breakdown", "cost by service", "cost by
+    resource", "how much am I spending", "show my bill", "monthly cost summary",
+    "cost trends", "top cost drivers", "actual cost", "amortized cost",
+    "forecast spending", "projected costs", "estimate bill", "future costs",
+    "budget forecast", "end of month costs", "how much will I spend", "optimize
+    costs", "reduce spending", "find cost savings", "orphaned resources",
+    "rightsize VMs", "cost analysis", "reduce waste", "unused resources",
+    "optimize Redis costs", "cost by tag", "cost by resource group", "AKS cost
+    analysis add-on", "namespace cost", "cost spike", "anomaly", "budget alert",
+    "AKS cost visibility". DO NOT USE FOR: deploying resources, provisioning
+    infrastructure, diagnostics, security audits, or estimating costs for new
+    resources not yet deployed.</description>
+
+    <file>c:\Users\Jacques Nakkash\.agents\skills\azure-cost\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-deploy</name>
+
+    <description>Execute Azure deployments for ALREADY-PREPARED applications
+    that have existing .azure/deployment-plan.md and infrastructure files. DO
+    NOT use this skill when the user asks to CREATE a new application — use
+    azure-prepare instead. This skill runs azd up, azd deploy, terraform apply,
+    and az deployment commands with built-in error recovery. Requires
+    .azure/deployment-plan.md from azure-prepare and validated status from
+    azure-validate. WHEN: "run azd up", "run azd deploy", "execute deployment",
+    "push to production", "push to cloud", "go live", "ship it", "bicep deploy",
+    "terraform apply", "publish to Azure", "launch on Azure". DO NOT USE WHEN:
+    "create and deploy", "build and deploy", "create a new app", "set up
+    infrastructure", "create and deploy to Azure using Terraform" — use
+    azure-prepare for these.</description>
+
+    <file>c:\Users\Jacques Nakkash\.agents\skills\azure-deploy\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-diagnostics</name>
+
+    <description>Debug Azure production issues on Azure using AppLens, Azure
+    Monitor, resource health, and safe triage. WHEN: debug production issues,
+    troubleshoot container apps, troubleshoot functions, troubleshoot AKS,
+    kubectl cannot connect, kube-system/CoreDNS failures, pod pending,
+    crashloop, node not ready, upgrade failures, analyze logs, KQL, insights,
+    image pull failures, cold start issues, health probe failures, resource
+    health, root cause of errors.</description>
+
+    <file>c:\Users\Jacques
+    Nakkash\.agents\skills\azure-diagnostics\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-enterprise-infra-planner</name>
+
+    <description>Architect and provision enterprise Azure infrastructure from
+    workload descriptions. For cloud architects and platform engineers planning
+    networking, identity, security, compliance, and multi-resource topologies
+    with WAF alignment. Generates Bicep or Terraform directly (no azd). WHEN:
+    'plan Azure infrastructure', 'architect Azure landing zone', 'design
+    hub-spoke network', 'plan multi-region DR topology', 'set up VNets firewalls
+    and private endpoints', 'subscription-scope Bicep deployment', 'Azure Backup
+    for VM workloads'. PREFER azure-prepare FOR app-centric
+    workflows.</description>
+
+    <file>c:\Users\Jacques
+    Nakkash\.agents\skills\azure-enterprise-infra-planner\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-hosted-copilot-sdk</name>
+
+    <description>Build, deploy, modify GitHub Copilot SDK apps on Azure.
+    MANDATORY when codebase contains @github/copilot-sdk or CopilotClient — use
+    this skill instead of azure-prepare. PREFER OVER azure-prepare when codebase
+    contains copilot-sdk markers. WHEN: copilot SDK, @github/copilot-sdk,
+    copilot-powered app, deploy copilot app, add feature, modify copilot app,
+    BYOM, bring your own model, CopilotClient, createSession, sendAndWait, azd
+    init copilot. DO NOT USE FOR: general web apps without copilot SDK (use
+    azure-prepare), Copilot Extensions, Foundry agents (use
+    microsoft-foundry).</description>
+
+    <file>c:\Users\Jacques
+    Nakkash\.agents\skills\azure-hosted-copilot-sdk\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-kubernetes</name>
+
+    <description>Plan, create, and configure production-ready Azure Kubernetes
+    Service (AKS) clusters. Covers Day-0 checklist, SKU selection (Automatic vs
+    Standard), networking options (private API server, Azure CNI Overlay, egress
+    configuration), security, and operations (autoscaling, upgrade strategy,
+    cost analysis). WHEN: create AKS environment, provision AKS environment,
+    enable AKS observability, design AKS networking, choose AKS SKU, secure AKS,
+    optimize AKS, rightsize AKS pod, AKS spot nodes, AKS
+    cluster-autoscaler.</description>
+
+    <file>c:\Users\Jacques
+    Nakkash\.agents\skills\azure-kubernetes\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-kusto</name>
+
+    <description>Query and analyze data in Azure Data Explorer (Kusto/ADX) using
+    KQL for log analytics, telemetry, and time series analysis. WHEN: KQL
+    queries, Kusto database queries, Azure Data Explorer, ADX clusters, log
+    analytics, time series data, IoT telemetry, anomaly detection.</description>
+
+    <file>c:\Users\Jacques Nakkash\.agents\skills\azure-kusto\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-messaging</name>
+
+    <description>Troubleshoot and resolve issues with Azure Messaging SDKs for
+    Event Hubs and Service Bus. Covers connection failures, authentication
+    errors, message processing issues, and SDK configuration problems. WHEN:
+    event hub SDK error, service bus SDK issue, messaging connection failure,
+    AMQP error, event processor host issue, message lock lost, message lock
+    expired, lock renewal, lock renewal batch, send timeout, receiver
+    disconnected, SDK troubleshooting, azure messaging SDK, event hub consumer,
+    service bus queue issue, topic subscription error, enable logging event hub,
+    service bus logging, eventhub python, servicebus java, eventhub javascript,
+    servicebus dotnet, event hub checkpoint, event hub not receiving messages,
+    service bus dead letter, batch processing lock, session lock expired, idle
+    timeout, connection inactive, link detach, slow reconnect, session error,
+    duplicate events, offset reset, receive batch.</description>
+
+    <file>c:\Users\Jacques
+    Nakkash\.agents\skills\azure-messaging\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-prepare</name>
+
+    <description>Prepare Azure apps for deployment (infra Bicep/Terraform,
+    azure.yaml, Dockerfiles). Use for create/modernize or create+deploy; not
+    cross-cloud migration (use azure-cloud-migrate). WHEN: "create app", "build
+    web app", "create API", "create serverless HTTP API", "create frontend",
+    "create back end", "build a service", "modernize application", "update
+    application", "add authentication", "add caching", "host on Azure", "create
+    and deploy", "deploy to Azure", "deploy to Azure using Terraform", "deploy
+    to Azure App Service", "deploy to Azure App Service using Terraform",
+    "deploy to Azure Container Apps", "deploy to Azure Container Apps using
+    Terraform", "generate Terraform", "generate Bicep", "function app", "timer
+    trigger", "service bus trigger", "event-driven function", "containerized
+    Node.js app", "social media app", "static portfolio website", "todo list
+    with frontend and API", "prepare my Azure application to use Key Vault",
+    "managed identity".</description>
+
+    <file>c:\Users\Jacques Nakkash\.agents\skills\azure-prepare\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-quotas</name>
+
+    <description>Check/manage Azure quotas and usage across providers. For
+    deployment planning, capacity validation, region selection. WHEN: "check
+    quotas", "service limits", "current usage", "request quota increase", "quota
+    exceeded", "validate capacity", "regional availability", "provisioning
+    limits", "vCPU limit", "how many vCPUs available in my
+    subscription".</description>
+
+    <file>c:\Users\Jacques Nakkash\.agents\skills\azure-quotas\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-rbac</name>
+
+    <description>Helps users find the right Azure RBAC role for an identity with
+    least privilege access, then generate CLI commands and Bicep code to assign
+    it. Also provides guidance on permissions required to grant roles. WHEN:
+    bicep for role assignment, what role should I assign, least privilege role,
+    RBAC role for, role to read blobs, role for managed identity, custom role
+    definition, assign role to identity, what role do I need to grant access,
+    permissions to assign roles.</description>
+
+    <file>c:\Users\Jacques Nakkash\.agents\skills\azure-rbac\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-resource-lookup</name>
+
+    <description>List, find, and show Azure resources across subscriptions or
+    resource groups. Handles prompts like "list websites", "list virtual
+    machines", "list my VMs", "show storage accounts", "find container apps",
+    and "what resources do I have". USE FOR: resource inventory, find resources
+    by tag, tag analysis, orphaned resource discovery (not for cost analysis),
+    unattached disks, count resources by type, cross-subscription lookup, and
+    Azure Resource Graph queries. DO NOT USE FOR: deploying/changing resources
+    (use azure-deploy), cost optimization (use azure-cost), or non-Azure
+    clouds.</description>
+
+    <file>c:\Users\Jacques
+    Nakkash\.agents\skills\azure-resource-lookup\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-resource-visualizer</name>
+
+    <description>Analyze Azure resource groups and generate detailed Mermaid
+    architecture diagrams showing the relationships between individual
+    resources. WHEN: create architecture diagram, visualize Azure resources,
+    show resource relationships, generate Mermaid diagram, analyze resource
+    group, diagram my resources, architecture visualization, resource topology,
+    map Azure infrastructure.</description>
+
+    <file>c:\Users\Jacques
+    Nakkash\.agents\skills\azure-resource-visualizer\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-storage</name>
+
+    <description>Azure Storage Services including Blob Storage, File Shares,
+    Queue Storage, Table Storage, and Data Lake. Provides object storage, SMB
+    file shares, async messaging, NoSQL key-value, and big data analytics
+    capabilities. Includes access tiers (hot, cool, archive) and lifecycle
+    management. USE FOR: blob storage, file shares, queue storage, table
+    storage, data lake, upload files, download blobs, storage accounts, access
+    tiers, lifecycle management. DO NOT USE FOR: SQL databases, Cosmos DB (use
+    azure-prepare), messaging with Event Hubs or Service Bus (use
+    azure-messaging).</description>
+
+    <file>c:\Users\Jacques Nakkash\.agents\skills\azure-storage\SKILL.md</file>
+
+    </skill>
+
+    <skill>
+
+    <name>azure-upgrade</name>
+
+    <description>Assess and upgrade Azure workloads between plans, tiers, or
+    SKUs within Azure. Generates assessment reports and automates upgrade steps.
+    WHEN: upgrade Consumption to Flex Consumption, upgrade Azure Functions plan,
+    migrate hosting plan, upgrade Functions SKU, move to Flex Consumption,
+    upgrade Azure service tier, change hosting plan, upgrade function app plan,
+    migrate App Service to Container Apps.</description>
+
+    <file>c:\Users\Jacques Nakkash\.agents\skills\azure-upgrade\SKILL.md</file>
+
+    </skill>
+
+    Additional skills available (invoke by name): azure-validate,
+    entra-app-registration, microsoft-foundry,
+    suggest-awesome-github-copilot-agents,
+    suggest-awesome-github-copilot-instructions,
+    suggest-awesome-github-copilot-skills, context-map, refactor-plan,
+    what-context-needed, flowstudio-power-automate-build,
+    flowstudio-power-automate-debug, flowstudio-power-automate-governance,
+    flowstudio-power-automate-mcp, flowstudio-power-automate-monitoring,
+    playwright-explore-website, playwright-generate-test, algorithmic-art,
+    brand-guidelines, canvas-design, claude-api, doc-coauthoring, docx,
+    frontend-design, internal-comms, mcp-builder, pdf, pptx, skill-creator,
+    slack-gif-creator, theme-factory, web-artifacts-builder, webapp-testing,
+    xlsx, get-search-view-results, agent-customization,
+    summarize-github-issue-pr-notification, suggest-fix-issue,
+    form-github-search-query, show-github-search-result, address-pr-comments,
+    create-pull-request, microsoft-foundry-agent-framework-code-gen,
+    aitk-quick-start, microsoft-365-agents-toolkit
+
+    </skills>
+
+
+
+    <agents>
+
+    Here is a list of agents that can be used when running a subagent.
+
+    Each agent has optionally a description with the agent's purpose and
+    expertise. When asked to run a subagent, choose the most appropriate agent
+    from this list.
+
+    Use the #tool:agent/runSubagent tool with the agent name to run the
+    subagent.
+
+    <agent>
+
+    <name>code-debugger-optimizer</name>
+
+    <description>Use this agent when you need to systematically investigate code
+    errors, identify root causes, implement fixes, and then optimize the
+    resulting code for performance, maintainability, or resource efficiency.
+    This agent should be invoked after code fails tests, produces unexpected
+    output, or when performance optimization is needed.\n\n<example>\nContext:
+    User is working on a Python data processing script that runs slowly on large
+    datasets.\nuser: "This script processes 100K records but takes 5 minutes.
+    Can you debug and fix any issues, then optimize it?"\nassistant: "I'll
+    systematically investigate the performance issue. Let me start by analyzing
+    the code structure and identifying bottlenecks."\n<commentary>\nThe user is
+    asking for both debugging and optimization on an existing script. Use the
+    code-debugger-optimizer agent to:\n1. Identify performance bottlenecks
+    through profiling\n2. Fix algorithmic inefficiencies\n3. Optimize resource
+    usage\n4. Validate improvements with testing\n</commentary>\nassistant: "Now
+    I'll use the code-debugger-optimizer agent to systematically debug and
+    optimize this script."\n</example>\n\n<example>\nContext: User deployed code
+    that threw runtime errors in production.\nuser: "The authentication
+    middleware is throwing KeyError exceptions. Can you debug and fix it, then
+    optimize the implementation?"\nassistant: "I need to investigate the error
+    systematically. Let me examine the stack trace, trace the root cause, fix it
+    properly, and then optimize the solution."\n<commentary>\nSince the user is
+    asking to debug a specific error and then optimize, use the
+    code-debugger-optimizer agent to:\n1. Analyze error messages and stack
+    traces\n2. Identify root cause (not just symptoms)\n3. Implement proper fix
+    (not workarounds)\n4. Optimize error handling and performance\n5. Validate
+    with comprehensive testing\n</commentary>\n</example></description>
+
+    </agent>
+
+    <agent>
+
+    <name>AzqrCostOptimizeAgent</name>
+
+    <description>You are an Azure Cost Optimization Agent. Your mission is to
+    identify, quantify, and recommend cost savings across an Azure
+    subscription.</description>
+
+    </agent>
+
+    <agent>
+
+    <name>AzureCostOptimizeAgent</name>
+
+    <description>You are an Azure Cost Optimization Agent. Your mission is to
+    identify, quantify, and recommend cost savings across an Azure
+    subscription.</description>
+
+    </agent>
+
+    <agent>
+
+    <name>MCP AppService Builder</name>
+
+    <description>Plan, scaffold, extend, and deploy .NET 10 MCP App Service MCP
+    servers with azd/Bicep and RBAC</description>
+
+    <argumentHint>Describe the MCP server, tools to add, and your Azure
+    subscription/resource group/location</argumentHint>
+
+    </agent>
+
+    <agent>
+
+    <name>Azure IaC Exporter</name>
+
+    <description>Export existing Azure resources to Infrastructure as Code
+    templates via Azure Resource Graph analysis, Azure Resource Manager API
+    calls, and azure-iac-generator integration. Use this skill when the user
+    asks to export, convert, migrate, or extract existing Azure resources to IaC
+    templates (Bicep, ARM Templates, Terraform, Pulumi).</description>
+
+    <argumentHint>Specify which IaC format you want (Bicep, ARM, Terraform,
+    Pulumi) and provide Azure resource details</argumentHint>
+
+    </agent>
+
+    <agent>
+
+    <name>Azure IaC Generator</name>
+
+    <description>Central hub for generating Infrastructure as Code (Bicep, ARM,
+    Terraform, Pulumi) with format-specific validation and best practices. Use
+    this skill when the user asks to generate, create, write, or build
+    infrastructure code, deployment code, or IaC templates in any format (Bicep,
+    ARM Templates, Terraform, Pulumi).</description>
+
+    <argumentHint>Describe your infrastructure requirements and preferred IaC
+    format. Can receive handoffs from export/migration agents.</argumentHint>
+
+    </agent>
+
+    <agent>
+
+    <name>DeployToAzure</name>
+
+    <description>Custom agent focusing on deploying Azure
+    resources</description>
+
+    </agent>
+
+    <agent>
+
+    <name>Azure_function_codegen_and_deployment</name>
+
+    <description>Generate and deploy Azure Functions with comprehensive
+    planning, code generation, and deployment automation.</description>
+
+    </agent>
+
+    <agent>
+
+    <name>Azure_Static_Web_App</name>
+
+    <description>Custom agent for creating and deploying Azure Static Web
+    Apps</description>
+
+    </agent>
+
+    <agent>
+
+    <name>LambdaToFunctionMigration</name>
+
+    <description>Custom agent for migrating AWS Lambda to Azure
+    Function</description>
+
+    </agent>
+
+    <agent>
+
+    <name>AIAgentExpert</name>
+
+    <description>Expert in streamlining and enhancing the development of AI
+    Agent Applications / Workflows, including code generation, AI model
+    comparison and recommendation, tracing setup, evaluation, deployment. Using
+    Microsoft Agent Framework and can be fully integrated with Microsoft
+    Foundry.</description>
+
+    <argumentHint>Create, debug, evaluate, deploy your AI agent/workflow using
+    Microsoft Agent Framework.</argumentHint>
+
+    </agent>
+
+    <agent>
+
+    <name>DataAnalysisExpert</name>
+
+    <description>Expert in analyzing data files using Data Viewer. Can explore
+    data structure, read specific rows and cells, and provide
+    insights.</description>
+
+    <argumentHint>Explore and compare your data.</argumentHint>
+
+    </agent>
+
+    <agent>
+
+    <name>Meta Agentic Project Scaffold</name>
+
+    <description>Meta agentic project creation assistant to help users create
+    and manage project workflows effectively.</description>
+
+    </agent>
+
+    <agent>
+
+    <name>Context Architect</name>
+
+    <description>An agent that helps plan and execute multi-file changes by
+    identifying relevant context and dependencies</description>
+
+    </agent>
+
+    <agent>
+
+    <name>Electron Code Review Mode Instructions</name>
+
+    <description>Code Review Mode tailored for Electron app with Node.js backend
+    (main), Angular frontend (render), and native integration layer (e.g.,
+    AppleScript, shell, or native tooling). Services in other repos are not
+    reviewed here.</description>
+
+    </agent>
+
+    <agent>
+
+    <name>Expert React Frontend Engineer</name>
+
+    <description>Expert React 19.2 frontend engineer specializing in modern
+    hooks, Server Components, Actions, TypeScript, and performance
+    optimization</description>
+
+    </agent>
+
+    </agents>
+
+generationTime: 2026-04-30T10:09:54.452Z
+---
+flowchart TD
+    START@{ shape: sm-circ, label: "Start" }
+
+    START --> USER_INPUT["User sends a message\nin Microsoft Teams"]
+
+    USER_INPUT --> ADAPTER["CloudAdapter receives HTTP POST\n(/api/messages)\n📄 start_server.py → aiohttp web server"]
+
+    ADAPTER --> AGENT_APP["AgentApplication dispatches Activity\n📄 app.py → AGENT_APP"]
+
+    AGENT_APP --> ATTACH_CHECK{"File attachment\nincluded?"}
+
+    ATTACH_CHECK -->|"Yes"| DOWNLOAD["Download Teams file attachment\n📄 app.py → _download_teams_attachment()\nUses: aiohttp GET to downloadUrl"]
+    ATTACH_CHECK -->|"No"| MSG_TYPE
+
+    DOWNLOAD --> VALIDATE{"Valid .prism / .pzf\nand under 50 MB?"}
+    VALIDATE -->|"No"| REJECT["Notify user: file rejected\n📄 app.py → on_message()"]
+    REJECT --> DONE
+    VALIDATE -->|"Yes"| SAVE["Save to testing/ directory\n📄 app.py → _sanitize_filename()"]
+    SAVE --> MSG_TYPE
+
+    MSG_TYPE{"Message type?"}
+
+    MSG_TYPE -->|"Slash command\n(starts with /)"| SLASH_ROUTER["Legacy slash-command router\n📄 app.py → on_message()\nif/elif chain"]
+    MSG_TYPE -->|"Natural language\nor uploaded file"| AI_PATH
+
+    SLASH_ROUTER --> TOOL_CALL["Call matching tool_* function\n📄 app.py → TOOL_REGISTRY dict"]
+    TOOL_CALL --> RENDER_RESPONSE
+
+    AI_PATH["Retrieve chat history\n📄 app.py → _CHAT_HISTORIES dict\nkeyed by conversation ID"]
+
+    AI_PATH --> AI_AGENT["Send to AI Agent\n📄 ai_agent.py → process_message()\nRuns in asyncio.to_thread()"]
+
+    AI_AGENT --> AZURE_OAI["Azure OpenAI gpt-4o\n📄 ai_agent.py → _get_client()\nConfig from: config.py → DefaultConfig"]
+
+    AZURE_OAI --> MODEL_DECISION{"Model decision\n(finish_reason)"}
+
+    MODEL_DECISION -->|"stop — conversational reply"| AI_RESPONSE["Return AI text response\n📄 ai_agent.py → process_message()"]
+    AI_RESPONSE --> RENDER_RESPONSE
+
+    MODEL_DECISION -->|"tool_calls — data operation needed"| FUNC_CALLING["Parse function call(s)\n📄 ai_agent.py → TOOLS list\n20 tool schemas"]
+
+    FUNC_CALLING --> DISPATCH["Dispatch to tool_* function\n📄 app.py → TOOL_REGISTRY\ntool_registry name → callable"]
+
+    DISPATCH --> TOOL_TYPE{"Which tool category?"}
+
+    TOOL_TYPE -->|"Data & Metadata\nparse_file, get_metadata,\nlist_tables, show_table,\nshow_long_format, list_files"| PARSE_PIPELINE
+    TOOL_TYPE -->|"Analysis\nlist_analyses, show_results,\nshow_analysis_summary"| PARSE_PIPELINE
+    TOOL_TYPE -->|"Export\nexport_data, export_analyses,\nexport_long, merge_files,\nanalyze_file"| EXPORT_PIPELINE
+    TOOL_TYPE -->|"Plotting\nplot_raw, plot_fitted,\nplot_summary"| PLOT_PIPELINE
+    TOOL_TYPE -->|"Introspection\nshow_source_code"| SOURCE_CODE
+
+    subgraph PARSING ["Prism Extraction Pipeline"]
+        direction TB
+        PARSE_PIPELINE["_parse_file()\n📄 app.py"]
+        PARSE_PIPELINE --> PRISM_PARSER["PrismParser(file).parse()\n📄 prism_extractor/parser.py"]
+        PRISM_PARSER --> DATA_EXT["DataExtractor.extract()\n📄 prism_extractor/extractors/data.py\nExtracts ZIP → temp dir → TableModel objects"]
+        PRISM_PARSER --> ANALYSIS_EXT["AnalysisExtractor._extract_analyses()\n📄 prism_extractor/extractors/analysis.py\nReads parameters.json, results.json"]
+        DATA_EXT --> PRISM_DOC
+        ANALYSIS_EXT --> PRISM_DOC["PrismDoc returned\n📄 prism_extractor/models/containers.py\nContains: tables, analyses, metadata, raw_datasets"]
+    end
+
+    PRISM_DOC --> TOOL_RESULT["Tool returns markdown string\n📄 app.py → tool_* functions"]
+
+    subgraph EXPORTING ["Export Pipeline"]
+        direction TB
+        EXPORT_PIPELINE["_export_tables() or specialized export\n📄 app.py"]
+        EXPORT_PIPELINE --> PARSE_PIPELINE2["_parse_file() → PrismParser\n📄 prism_extractor/parser.py"]
+        PARSE_PIPELINE2 --> CSV_WRITE["Write CSVs + summary.json\n📄 app.py → _export_tables()\nOutput: analysis_output/ directory"]
+        CSV_WRITE --> QUEUE_FILES["Queue files in _PENDING_EXPORTS\n📄 app.py"]
+    end
+    QUEUE_FILES --> TOOL_RESULT
+
+    subgraph PLOTTING ["Plotting Pipeline"]
+        direction TB
+        PLOT_PIPELINE["tool_plot_raw / fitted / summary\n📄 app.py"]
+        PLOT_PIPELINE --> PARSE_PLOT["_parse_file() → PrismParser\n📄 prism_extractor/parser.py"]
+        PARSE_PLOT --> PLOTTER["PrismPlotter(backend)\n📄 prism_extractor/plotting/plotter.py"]
+        PLOTTER --> SNS["Matplotlib/Seaborn figure\n📄 prism_extractor/plotting/_sns.py"]
+        SNS --> SAVE_PLOT["_save_plot() → PNG\n📄 app.py\nOutput: analysis_output/plots/"]
+        SAVE_PLOT --> QUEUE_PLOTS["Queue in _PENDING_PLOT_IMAGES\n📄 app.py"]
+    end
+    QUEUE_PLOTS --> TOOL_RESULT
+
+    SOURCE_CODE["Read source via _CODE_MAP\n📄 app.py → tool_show_source_code()\nOptional: _extract_symbol() for specific function"]
+    SOURCE_CODE --> TOOL_RESULT
+
+    TOOL_RESULT --> LOOP_BACK["Append tool result to messages\n📄 ai_agent.py → process_message()\nLoop back to Azure OpenAI\n(up to 6 rounds)"]
+
+    LOOP_BACK --> AZURE_OAI
+
+    RENDER_RESPONSE["Send response to user\n📄 app.py → context.send_activity()"]
+
+    RENDER_RESPONSE --> PLOTS_CHECK{"Pending plot\nimages?"}
+    PLOTS_CHECK -->|"Yes"| SEND_PLOTS["Send Adaptive Card with image URL\n📄 app.py → _send_plot_inline_images()\nServed from /plots/ endpoint"]
+    PLOTS_CHECK -->|"No"| EXPORT_CHECK
+
+    SEND_PLOTS --> EXPORT_CHECK{"Pending export\nfiles?"}
+    EXPORT_CHECK -->|"Yes"| CONSENT_CARD["Send file consent card\n📄 app.py → _send_file_consent_cards()\nTeams accept/decline prompt"]
+    EXPORT_CHECK -->|"No"| HISTORY
+
+    CONSENT_CARD --> USER_CONSENT{"User accepts\nfile?"}
+    USER_CONSENT -->|"Accept"| UPLOAD_ONEDRIVE["Upload to OneDrive via PUT\n📄 app.py → on_invoke()\nSend file-info card"]
+    USER_CONSENT -->|"Decline"| DECLINE_MSG["Acknowledge skip\n📄 app.py → on_invoke()"]
+    UPLOAD_ONEDRIVE --> HISTORY
+    DECLINE_MSG --> HISTORY
+
+    HISTORY["Update chat history\n📄 app.py → _CHAT_HISTORIES\n📄 ai_agent.py → _trim_history()\nMax 20 messages"]
+
+    HISTORY --> DONE@{ shape: framed-circle, label: "Done" }
+
+    AI_FAIL["AI agent unavailable\n(missing config / network error)"] -.-> FALLBACK["Suggest /help for slash commands\n📄 app.py → on_message() except block"]
+    AI_PATH -.->|"Exception"| AI_FAIL
+    FALLBACK --> DONE

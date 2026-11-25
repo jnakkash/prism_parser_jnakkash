@@ -1,0 +1,37 @@
+list the prism files you can see
+what is in File_B.prism that we can plot?
+show me that file as one long table: file name, sheet, column id, dataset, x, y and replicate first, then any fields you derived
+in that file the dataset labels like MID01 and MID04 are the molecule IDs, use them as the molecule
+show me a short snippet from each PROG-2 file with its native fields and the fields you would derive
+group the data in all the files into molecule, cell type, readout and donor using sensible defaults, then show what you put in each group and which datasets are still unassigned
+numbers in the table titles such as DNR01, DNR02, DNR03 and DNR04 are donors, and two-letter initials such as OP1 and OP2 are operators
+give every donor a D prefix and pad the number to 5 digits
+what other fields could you infer from these files? list them with examples, don't apply them yet
+add species and stimulation
+CTLA4 with a trailing space is the same as CTLA4, and no TA is the same as No TA, merge them
+in the PROG-1 files ARM-A(mid)xARM-B, ARM-A(mid)/ARM-B and ARM-BxARM-A(mid) are the same molecule, and the same for the low versions, treat each pair as one molecule
+from the molecule, add three columns for plotting: potency tier (high, mid, low or n/a), anchor arm and paired arm for the bispecifics. show me the mapping
+apply that mapping
+combine all the PROG-1 data into one long table with every native and derived column
+show me the first rows of that table here
+show me a vignette for the PROG-1 data: one example of each figure type, raw plus fitted curves, parameter table, bar, jitter, aggregate fit view and molecule matrix
+for each readout in File_H, plot the fitted curves over the real data points in CompanyX colours
+extend those curves past the lowest and highest concentration
+for File_B, plot the readout against concentration for each molecule, coloured by molecule
+jitter plot of IC50 for the two PROG-1 files: molecules on the x axis as categories, one panel per file, coloured by anchor arm
+only keep fits whose standard error is within 100% of the IC50
+same kind of jitter for the PROG-2 hTC files YYYYMMDD and YYYYMMDD: IC50 by molecule, panel per file, coloured by donor
+for File_I, one panel per cell type (CD4, CD8, NK), stimulation on the x axis, coloured by molecule
+exclude outliers from that plot and tell me which fits you dropped and why
+give me the parameter summary table for the PROG-1 molecules in the CompanyX summary format from the repo, 3 significant figures
+make that a table figure I can put in a report
+calculate IC10, IC20, IC30 and IC90 from the saved curves for every sample in the PROG-2 hTC files
+jitter of IC10 by molecule, coloured by donor
+YYYYMMDD already has saved IC90 fits; compare them with the IC90 you calculated from the IC50 curves
+which function in the prism_parser repo made that table, and with which arguments?
+when you make plots, does any of my data leave this machine?
+what can you show me from the STUDY-Y VENDOR-H in vivo study?
+plot body weight over time for each treatment group in the STUDY-Y study
+in the VENDOR-W QC file, how do CAND-W1, CAND-W2 and CAND-W3 compare with HER2 and CTLA4 on prolif?
+the cellJ file has no curve fits; plot the CD25+ and CD69+ data for CD45 KO against Parental
+change the title of that figure to "cellJ CD45 KO vs Parental" and put the legend at the bottom

@@ -1,0 +1,56 @@
+# ──────────────────────────────────────────────────────────
+# Production dependencies (deployed to Azure App Service)
+# ──────────────────────────────────────────────────────────
+
+# Core prism-parser dependencies
+pandas==2.3.3
+pydantic==2.12.5
+
+# Microsoft 365 Agents SDK
+microsoft-agents-hosting-aiohttp==0.8.0
+microsoft-agents-hosting-core==0.8.0
+microsoft-agents-activity==0.8.0
+
+# MSAL authentication — provides MsalConnectionManager for token acquisition
+microsoft-agents-authentication-msal==0.8.0
+
+# Web server (directly imported in start_server.py)
+aiohttp==3.13.3
+
+# Azure OpenAI (used in ai_agent.py for function-calling AI agent)
+openai==2.33.0
+httpx==0.28.1
+numpy==2.3.5
+
+# JWT token validation — required by microsoft-agents SDK for RS256 key verification
+cryptography>=42.0.0
+
+# Environment variable loading (used in app.py)
+python-dotenv>=1.0.0
+
+# Table rendering — pandas .to_markdown() backend (used in tool_show_table, tool_show_long_format)
+tabulate>=0.9.0
+
+# Plotting — used by PrismPlotter for chart generation (plot_raw, plot_fitted, plot_summary)
+matplotlib>=3.7.0
+seaborn>=0.13.0
+
+# OpenTelemetry tracing — instrument Azure OpenAI calls for observability
+opentelemetry-instrumentation-openai-v2==2.1b0
+opentelemetry-sdk==1.34.1
+opentelemetry-exporter-otlp-proto-http==1.34.1
+
+# ──────────────────────────────────────────────────────────
+# Development-only dependencies (NOT deployed — stripped by build_zip.py)
+# ──────────────────────────────────────────────────────────
+
+# Agent Framework — agent-framework SDK for Agent Inspector / agentdev debugging
+agent-framework==1.0.0rc3
+azure-ai-agentserver-core==1.0.0b16
+azure-ai-agentserver-agentframework==1.0.0b16
+
+# Agent dev CLI — interactive debugging with AI Toolkit Agent Inspector
+agent-dev-cli
+
+# Debugpy — VS Code Python debugger remote attach
+debugpy

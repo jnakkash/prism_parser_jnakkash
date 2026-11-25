@@ -1,0 +1,212 @@
+[
+ {
+  "case": "plot_raw",
+  "profile": "before",
+  "file": "plot_raw.png",
+  "issues": [],
+  "bytes": 44531
+ },
+ {
+  "case": "plot_fitted",
+  "profile": "before",
+  "file": "plot_fitted.png",
+  "issues": [],
+  "bytes": 122060
+ },
+ {
+  "case": "plot_summary",
+  "profile": "before",
+  "file": "plot_summary_1.png",
+  "issues": [],
+  "bytes": 83911
+ },
+ {
+  "case": "plot_summary",
+  "profile": "before",
+  "file": "plot_summary_2.png",
+  "issues": [],
+  "bytes": 83871
+ },
+ {
+  "case": "plot_data_table",
+  "profile": "before",
+  "file": "plot_data_table.png",
+  "issues": [],
+  "bytes": 213645
+ },
+ {
+  "case": "plot_data_table_padding50",
+  "profile": "before",
+  "file": "plot_data_table_padding50.png",
+  "issues": [],
+  "bytes": 199493
+ },
+ {
+  "case": "plot_data_table_no_overlay",
+  "profile": "before",
+  "file": "plot_data_table_no_overlay.png",
+  "issues": [],
+  "bytes": 124731
+ },
+ {
+  "case": "plot_data_table_linear_x",
+  "profile": "before",
+  "file": "plot_data_table_linear_x.png",
+  "issues": [],
+  "bytes": 168588
+ },
+ {
+  "case": "plot_fit_parameters_jitter",
+  "profile": "before",
+  "file": "plot_fit_parameters_jitter.png",
+  "issues": [],
+  "bytes": 72760
+ },
+ {
+  "case": "plot_fit_parameters_bar",
+  "profile": "before",
+  "file": "plot_fit_parameters_bar.png",
+  "issues": [],
+  "bytes": 75368
+ },
+ {
+  "case": "plot_table_fits",
+  "profile": "before",
+  "file": "plot_table_fits.png",
+  "issues": [],
+  "bytes": 72760
+ },
+ {
+  "case": "plot_table_ecx",
+  "profile": "before",
+  "file": "plot_table_ecx.png",
+  "issues": [],
+  "bytes": 83287
+ },
+ {
+  "case": "plot_table_data",
+  "profile": "before",
+  "file": "plot_table_data.png",
+  "issues": [],
+  "bytes": 61876
+ },
+ {
+  "case": "render_table_image_fits",
+  "profile": "before",
+  "file": "render_table_image_fits.png",
+  "issues": [],
+  "bytes": 125369
+ },
+ {
+  "case": "render_table_image_ecx",
+  "profile": "before",
+  "file": "render_table_image_ecx.png",
+  "issues": [],
+  "bytes": 323682
+ },
+ {
+  "case": "review_raw",
+  "profile": "before",
+  "file": "review_raw.png",
+  "issues": [],
+  "bytes": 133497
+ },
+ {
+  "case": "review_fitted",
+  "profile": "before",
+  "file": "review_fitted.png",
+  "issues": [],
+  "bytes": 312774
+ },
+ {
+  "case": "review_parameters_bar",
+  "profile": "before",
+  "file": "review_parameters_bar.png",
+  "issues": [],
+  "bytes": 48297
+ },
+ {
+  "case": "review_parameters_jitter",
+  "profile": "before",
+  "file": "review_parameters_jitter.png",
+  "issues": [],
+  "bytes": 57188
+ },
+ {
+  "case": "review_aggregate_mean",
+  "profile": "before",
+  "file": "review_aggregate_mean.png",
+  "issues": [],
+  "bytes": 34791
+ },
+ {
+  "case": "review_aggregate_range",
+  "profile": "before",
+  "file": "review_aggregate_range.png",
+  "issues": [],
+  "bytes": 34753
+ },
+ {
+  "case": "cli_plot_raw",
+  "profile": "before",
+  "file": "cli_plot_raw.png",
+  "issues": [],
+  "bytes": 44531
+ },
+ {
+  "case": "cli_plot_fitted",
+  "profile": "before",
+  "file": "cli_plot_fitted.png",
+  "issues": [],
+  "bytes": 122060
+ },
+ {
+  "case": "cli_plot_summary",
+  "profile": "before",
+  "file": "cli_plot_summary_1.png",
+  "issues": [],
+  "bytes": 83911
+ },
+ {
+  "case": "cli_plot_summary",
+  "profile": "before",
+  "file": "cli_plot_summary_2.png",
+  "issues": [],
+  "bytes": 83871
+ },
+ {
+  "case": "stress_long_labels",
+  "profile": "before",
+  "file": "stress_long_labels.png",
+  "issues": [],
+  "bytes": 62715
+ },
+ {
+  "case": "stress_many_categories",
+  "profile": "before",
+  "file": "stress_many_categories.png",
+  "issues": [],
+  "bytes": 29628
+ },
+ {
+  "case": "stress_many_series",
+  "profile": "before",
+  "file": "stress_many_series.png",
+  "issues": [],
+  "bytes": 58787
+ },
+ {
+  "case": "stress_missing_values",
+  "profile": "before",
+  "file": "stress_missing_values.png",
+  "issues": [],
+  "bytes": 123972
+ },
+ {
+  "case": "stress_ecx_guides",
+  "profile": "before",
+  "file": "stress_ecx_guides.png",
+  "issues": [],
+  "bytes": 323230
+ }
+]
